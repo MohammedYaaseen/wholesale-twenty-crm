@@ -1,0 +1,41 @@
+import { EMPTY_CONDITIONAL_AVAILABILITY_CURRENT_USER_CONTEXT } from '@/conditional-availability/conditional-availability-user-context/constants/EmptyConditionalAvailabilityCurrentUserContext';
+import {
+  ContextStorePageType,
+  type CommandMenuContextApi,
+} from 'twenty-shared/types';
+
+export const EMPTY_COMMAND_MENU_CONTEXT_API: CommandMenuContextApi = {
+  pageType: ContextStorePageType.Index,
+  isInSidePanel: false,
+  isDashboardPageLayoutInEditMode: false,
+  isLayoutCustomizationModeEnabled: false,
+  favoriteRecordIds: [],
+  isSelectAll: false,
+  hasAnySoftDeleteFilterOnView: false,
+  numberOfSelectedRecords: 0,
+  objectPermissions: {
+    canCreateObjectRecords: false,
+    canReadObjectRecords: false,
+    canUpdateObjectRecords: false,
+    canSoftDeleteObjectRecords: false,
+    canDestroyObjectRecords: false,
+    unreadableFields: [],
+    uneditableFields: [],
+    objectMetadataId: '',
+    rowLevelPermissionPredicates: [],
+    rowLevelPermissionPredicateGroups: [],
+  },
+  selectedRecords: [],
+  currentRecord: null,
+  device: 'DESKTOP',
+  ...EMPTY_CONDITIONAL_AVAILABILITY_CURRENT_USER_CONTEXT,
+  targetObjectReadPermissions: {},
+  targetObjectWritePermissions: {},
+  canImpersonate: false,
+  canAccessFullAdminPanel: false,
+  objectMetadataItem: {},
+  objectMetadataLabel: '',
+  nativePageKey: null,
+  coreObjectName: null,
+  currentView: null,
+};

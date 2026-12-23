@@ -1,0 +1,2487 @@
+{
+  "openai": {
+    "models": [
+      {
+        "name": "gpt-4.1",
+        "label": "GPT-4.1",
+        "modelFamily": "GPT",
+        "inputCostPerMillionTokens": 2,
+        "outputCostPerMillionTokens": 8,
+        "cachedInputCostPerMillionTokens": 0.5,
+        "contextWindowTokens": 1047576,
+        "maxOutputTokens": 32768,
+        "modalities": ["image", "pdf"],
+        "benchmark": {
+          "outputTokensPerSecond": 101,
+          "measuredAt": "2026-12-23"
+        },
+        "isDeprecated": true
+      },
+      {
+        "name": "gpt-4.1-mini",
+        "label": "GPT-4.1 mini",
+        "modelFamily": "GPT",
+        "inputCostPerMillionTokens": 0.4,
+        "outputCostPerMillionTokens": 1.6,
+        "cachedInputCostPerMillionTokens": 0.1,
+        "contextWindowTokens": 1047576,
+        "maxOutputTokens": 32768,
+        "modalities": ["image", "pdf"],
+        "benchmark": {
+          "outputTokensPerSecond": 58,
+          "measuredAt": "2026-12-23"
+        },
+        "isDeprecated": true
+      },
+      {
+        "name": "gpt-4o",
+        "label": "GPT-4o",
+        "modelFamily": "GPT",
+        "inputCostPerMillionTokens": 2.5,
+        "outputCostPerMillionTokens": 10,
+        "cachedInputCostPerMillionTokens": 1.25,
+        "contextWindowTokens": 128000,
+        "maxOutputTokens": 16384,
+        "modalities": ["image", "pdf"],
+        "benchmark": {
+          "outputTokensPerSecond": 99,
+          "measuredAt": "2026-12-23"
+        },
+        "isDeprecated": true
+      },
+      {
+        "name": "gpt-4o-2024-08-06",
+        "label": "GPT-4o (2024-08-06)",
+        "modelFamily": "GPT",
+        "inputCostPerMillionTokens": 2.5,
+        "outputCostPerMillionTokens": 10,
+        "cachedInputCostPerMillionTokens": 1.25,
+        "contextWindowTokens": 128000,
+        "maxOutputTokens": 16384,
+        "modalities": ["image"],
+        "benchmark": {
+          "outputTokensPerSecond": 99,
+          "measuredAt": "2026-12-23"
+        },
+        "isDeprecated": true
+      },
+      {
+        "name": "gpt-4o-2024-11-20",
+        "label": "GPT-4o (2024-11-20)",
+        "modelFamily": "GPT",
+        "inputCostPerMillionTokens": 2.5,
+        "outputCostPerMillionTokens": 10,
+        "cachedInputCostPerMillionTokens": 1.25,
+        "contextWindowTokens": 128000,
+        "maxOutputTokens": 16384,
+        "modalities": ["image"],
+        "benchmark": {
+          "outputTokensPerSecond": 99,
+          "measuredAt": "2026-12-23"
+        },
+        "isDeprecated": true
+      },
+      {
+        "name": "gpt-4o-mini",
+        "label": "GPT-4o mini",
+        "modelFamily": "GPT",
+        "inputCostPerMillionTokens": 0.15,
+        "outputCostPerMillionTokens": 0.6,
+        "cachedInputCostPerMillionTokens": 0.075,
+        "contextWindowTokens": 128000,
+        "maxOutputTokens": 16384,
+        "modalities": ["image", "pdf"],
+        "benchmark": {
+          "outputTokensPerSecond": 63,
+          "measuredAt": "2026-12-23"
+        },
+        "isDeprecated": true
+      },
+      {
+        "name": "gpt-5.1",
+        "label": "GPT-5.1",
+        "modelFamily": "GPT",
+        "inputCostPerMillionTokens": 1.25,
+        "outputCostPerMillionTokens": 10,
+        "cachedInputCostPerMillionTokens": 0.125,
+        "contextWindowTokens": 400000,
+        "maxOutputTokens": 128000,
+        "modalities": ["image"],
+        "supportsReasoning": true,
+        "benchmark": {
+          "outputTokensPerSecond": 95,
+          "effort": "high",
+          "measuredAt": "2026-12-23"
+        },
+        "isDeprecated": true
+      },
+      {
+        "name": "gpt-5.2",
+        "label": "GPT-5.2",
+        "modelFamily": "GPT",
+        "inputCostPerMillionTokens": 1.75,
+        "outputCostPerMillionTokens": 14,
+        "cachedInputCostPerMillionTokens": 0.175,
+        "contextWindowTokens": 400000,
+        "maxOutputTokens": 128000,
+        "modalities": ["image"],
+        "supportsReasoning": true,
+        "benchmark": {
+          "outputTokensPerSecond": 76,
+          "effort": "xhigh",
+          "measuredAt": "2026-12-23"
+        }
+      },
+      {
+        "name": "gpt-5.2-pro",
+        "label": "GPT-5.2 Pro",
+        "modelFamily": "GPT",
+        "inputCostPerMillionTokens": 21,
+        "outputCostPerMillionTokens": 168,
+        "contextWindowTokens": 400000,
+        "maxOutputTokens": 128000,
+        "modalities": ["image"],
+        "supportsReasoning": true
+      },
+      {
+        "name": "gpt-5.3-codex",
+        "label": "GPT-5.3 Codex",
+        "modelFamily": "GPT",
+        "inputCostPerMillionTokens": 1.75,
+        "outputCostPerMillionTokens": 14,
+        "cachedInputCostPerMillionTokens": 0.175,
+        "contextWindowTokens": 400000,
+        "maxOutputTokens": 128000,
+        "modalities": ["image", "pdf"],
+        "supportsReasoning": true,
+        "benchmark": {
+          "outputTokensPerSecond": 99,
+          "effort": "xhigh",
+          "measuredAt": "2026-12-23"
+        },
+        "isDeprecated": true
+      },
+      {
+        "name": "gpt-5.4",
+        "label": "GPT-5.4",
+        "modelFamily": "GPT",
+        "inputCostPerMillionTokens": 2.5,
+        "outputCostPerMillionTokens": 15,
+        "cachedInputCostPerMillionTokens": 0.25,
+        "longContextCost": {
+          "inputCostPerMillionTokens": 5,
+          "outputCostPerMillionTokens": 22.5,
+          "thresholdTokens": 272000,
+          "cachedInputCostPerMillionTokens": 0.5
+        },
+        "contextWindowTokens": 1050000,
+        "maxOutputTokens": 128000,
+        "modalities": ["image", "pdf"],
+        "supportsReasoning": true,
+        "efforts": ["none", "low", "medium", "high", "xhigh"],
+        "benchmark": {
+          "outputTokensPerSecond": 68,
+          "effort": "none",
+          "measuredAt": "2026-12-23"
+        },
+        "benchmarkByEffort": {
+          "none": {
+            "outputTokensPerSecond": 68,
+            "effort": "none",
+            "measuredAt": "2026-12-23"
+          },
+          "low": {
+            "outputTokensPerSecond": 74,
+            "effort": "low",
+            "measuredAt": "2026-12-23"
+          },
+          "xhigh": {
+            "outputTokensPerSecond": 78,
+            "effort": "xhigh",
+            "measuredAt": "2026-12-23"
+          }
+        }
+      },
+      {
+        "name": "gpt-5.4-mini",
+        "label": "GPT-5.4 mini",
+        "modelFamily": "GPT",
+        "inputCostPerMillionTokens": 0.75,
+        "outputCostPerMillionTokens": 4.5,
+        "cachedInputCostPerMillionTokens": 0.075,
+        "contextWindowTokens": 400000,
+        "maxOutputTokens": 128000,
+        "modalities": ["image"],
+        "supportsReasoning": true,
+        "benchmark": {
+          "outputTokensPerSecond": 174,
+          "effort": "medium",
+          "measuredAt": "2026-12-23"
+        }
+      },
+      {
+        "name": "gpt-5.4-nano",
+        "label": "GPT-5.4 nano",
+        "modelFamily": "GPT",
+        "inputCostPerMillionTokens": 0.2,
+        "outputCostPerMillionTokens": 1.25,
+        "cachedInputCostPerMillionTokens": 0.02,
+        "contextWindowTokens": 400000,
+        "maxOutputTokens": 128000,
+        "modalities": ["image"],
+        "supportsReasoning": true,
+        "benchmark": {
+          "outputTokensPerSecond": 132,
+          "effort": "medium",
+          "measuredAt": "2026-12-23"
+        },
+        "isDeprecated": true
+      },
+      {
+        "name": "gpt-5.4-pro",
+        "label": "GPT-5.4 Pro",
+        "modelFamily": "GPT",
+        "inputCostPerMillionTokens": 30,
+        "outputCostPerMillionTokens": 180,
+        "longContextCost": {
+          "inputCostPerMillionTokens": 60,
+          "outputCostPerMillionTokens": 270,
+          "thresholdTokens": 272000
+        },
+        "contextWindowTokens": 1050000,
+        "maxOutputTokens": 128000,
+        "modalities": ["image"],
+        "supportsReasoning": true
+      },
+      {
+        "name": "gpt-5.5",
+        "label": "GPT-5.5",
+        "modelFamily": "GPT",
+        "inputCostPerMillionTokens": 5,
+        "outputCostPerMillionTokens": 30,
+        "cachedInputCostPerMillionTokens": 0.5,
+        "longContextCost": {
+          "inputCostPerMillionTokens": 10,
+          "outputCostPerMillionTokens": 45,
+          "thresholdTokens": 272000,
+          "cachedInputCostPerMillionTokens": 1
+        },
+        "contextWindowTokens": 1050000,
+        "maxOutputTokens": 128000,
+        "modalities": ["image", "pdf"],
+        "supportsReasoning": true,
+        "efforts": ["none", "low", "medium", "high", "xhigh", "max"],
+        "benchmark": {
+          "outputTokensPerSecond": 91,
+          "effort": "xhigh",
+          "measuredAt": "2026-12-23"
+        },
+        "benchmarkByEffort": {
+          "none": {
+            "outputTokensPerSecond": 75,
+            "effort": "none",
+            "measuredAt": "2026-12-23"
+          },
+          "low": {
+            "outputTokensPerSecond": 77,
+            "effort": "low",
+            "measuredAt": "2026-12-23"
+          },
+          "medium": {
+            "outputTokensPerSecond": 83,
+            "effort": "medium",
+            "measuredAt": "2026-12-23"
+          },
+          "high": {
+            "outputTokensPerSecond": 84,
+            "effort": "high",
+            "measuredAt": "2026-12-23"
+          },
+          "xhigh": {
+            "outputTokensPerSecond": 91,
+            "effort": "xhigh",
+            "measuredAt": "2026-12-23"
+          }
+        }
+      },
+      {
+        "name": "gpt-5.5-pro",
+        "label": "GPT-5.5 Pro",
+        "modelFamily": "GPT",
+        "inputCostPerMillionTokens": 30,
+        "outputCostPerMillionTokens": 180,
+        "longContextCost": {
+          "inputCostPerMillionTokens": 60,
+          "outputCostPerMillionTokens": 270,
+          "thresholdTokens": 272000
+        },
+        "contextWindowTokens": 1050000,
+        "maxOutputTokens": 128000,
+        "modalities": ["image", "pdf"],
+        "supportsReasoning": true
+      },
+      {
+        "name": "gpt-5.6",
+        "label": "GPT-5.6",
+        "modelFamily": "GPT",
+        "inputCostPerMillionTokens": 5,
+        "outputCostPerMillionTokens": 30,
+        "cachedInputCostPerMillionTokens": 0.5,
+        "cacheCreationCostPerMillionTokens": 6.25,
+        "longContextCost": {
+          "inputCostPerMillionTokens": 10,
+          "outputCostPerMillionTokens": 45,
+          "thresholdTokens": 272000,
+          "cachedInputCostPerMillionTokens": 1,
+          "cacheCreationCostPerMillionTokens": 12.5
+        },
+        "contextWindowTokens": 1050000,
+        "maxOutputTokens": 128000,
+        "modalities": ["image", "pdf"],
+        "supportsReasoning": true
+      },
+      {
+        "name": "gpt-5.6-luna",
+        "label": "GPT-5.6 Luna",
+        "modelFamily": "GPT",
+        "inputCostPerMillionTokens": 0.2,
+        "outputCostPerMillionTokens": 1.2,
+        "cachedInputCostPerMillionTokens": 0.02,
+        "cacheCreationCostPerMillionTokens": 0.25,
+        "longContextCost": {
+          "inputCostPerMillionTokens": 0.4,
+          "outputCostPerMillionTokens": 1.8,
+          "thresholdTokens": 272000,
+          "cachedInputCostPerMillionTokens": 0.04,
+          "cacheCreationCostPerMillionTokens": 0.5
+        },
+        "contextWindowTokens": 1050000,
+        "maxOutputTokens": 128000,
+        "modalities": ["image", "pdf"],
+        "supportsReasoning": true,
+        "efforts": ["none", "low", "medium", "high", "xhigh", "max"],
+        "benchmark": {
+          "outputTokensPerSecond": 97,
+          "effort": "low",
+          "measuredAt": "2026-12-23"
+        },
+        "benchmarkByEffort": {
+          "none": {
+            "outputTokensPerSecond": 103,
+            "effort": "none",
+            "measuredAt": "2026-12-23"
+          },
+          "low": {
+            "outputTokensPerSecond": 97,
+            "effort": "low",
+            "measuredAt": "2026-12-23"
+          },
+          "medium": {
+            "outputTokensPerSecond": 99,
+            "effort": "medium",
+            "measuredAt": "2026-12-23"
+          },
+          "high": {
+            "outputTokensPerSecond": 106,
+            "effort": "high",
+            "measuredAt": "2026-12-23"
+          },
+          "xhigh": {
+            "outputTokensPerSecond": 107,
+            "effort": "xhigh",
+            "measuredAt": "2026-12-23"
+          },
+          "max": {
+            "outputTokensPerSecond": 113,
+            "effort": "max",
+            "measuredAt": "2026-12-23"
+          }
+        }
+      },
+      {
+        "name": "gpt-5.6-sol",
+        "label": "GPT-5.6 Sol",
+        "modelFamily": "GPT",
+        "inputCostPerMillionTokens": 5,
+        "outputCostPerMillionTokens": 30,
+        "cachedInputCostPerMillionTokens": 0.5,
+        "cacheCreationCostPerMillionTokens": 6.25,
+        "longContextCost": {
+          "inputCostPerMillionTokens": 10,
+          "outputCostPerMillionTokens": 45,
+          "thresholdTokens": 272000,
+          "cachedInputCostPerMillionTokens": 1,
+          "cacheCreationCostPerMillionTokens": 12.5
+        },
+        "contextWindowTokens": 1050000,
+        "maxOutputTokens": 128000,
+        "modalities": ["image", "pdf"],
+        "supportsReasoning": true,
+        "efforts": ["none", "low", "medium", "high", "xhigh", "max"],
+        "benchmark": {
+          "outputTokensPerSecond": 119,
+          "effort": "low",
+          "measuredAt": "2026-12-23"
+        },
+        "benchmarkByEffort": {
+          "none": {
+            "outputTokensPerSecond": 114,
+            "effort": "none",
+            "measuredAt": "2026-12-23"
+          },
+          "low": {
+            "outputTokensPerSecond": 119,
+            "effort": "low",
+            "measuredAt": "2026-12-23"
+          },
+          "medium": {
+            "outputTokensPerSecond": 119,
+            "effort": "medium",
+            "measuredAt": "2026-12-23"
+          },
+          "high": {
+            "outputTokensPerSecond": 118,
+            "effort": "high",
+            "measuredAt": "2026-12-23"
+          },
+          "xhigh": {
+            "outputTokensPerSecond": 121,
+            "effort": "xhigh",
+            "measuredAt": "2026-12-23"
+          },
+          "max": {
+            "outputTokensPerSecond": 114,
+            "effort": "max",
+            "measuredAt": "2026-12-23"
+          }
+        }
+      },
+      {
+        "name": "gpt-5.6-terra",
+        "label": "GPT-5.6 Terra",
+        "modelFamily": "GPT",
+        "inputCostPerMillionTokens": 2,
+        "outputCostPerMillionTokens": 12,
+        "cachedInputCostPerMillionTokens": 0.2,
+        "cacheCreationCostPerMillionTokens": 2.5,
+        "longContextCost": {
+          "inputCostPerMillionTokens": 4,
+          "outputCostPerMillionTokens": 18,
+          "thresholdTokens": 272000,
+          "cachedInputCostPerMillionTokens": 0.4,
+          "cacheCreationCostPerMillionTokens": 5
+        },
+        "contextWindowTokens": 1050000,
+        "maxOutputTokens": 128000,
+        "modalities": ["image", "pdf"],
+        "supportsReasoning": true,
+        "efforts": ["none", "low", "medium", "high", "xhigh", "max"],
+        "benchmark": {
+          "outputTokensPerSecond": 69,
+          "effort": "medium",
+          "measuredAt": "2026-12-23"
+        },
+        "benchmarkByEffort": {
+          "none": {
+            "outputTokensPerSecond": 68,
+            "effort": "none",
+            "measuredAt": "2026-12-23"
+          },
+          "low": {
+            "outputTokensPerSecond": 72,
+            "effort": "low",
+            "measuredAt": "2026-12-23"
+          },
+          "medium": {
+            "outputTokensPerSecond": 69,
+            "effort": "medium",
+            "measuredAt": "2026-12-23"
+          },
+          "high": {
+            "outputTokensPerSecond": 66,
+            "effort": "high",
+            "measuredAt": "2026-12-23"
+          },
+          "xhigh": {
+            "outputTokensPerSecond": 72,
+            "effort": "xhigh",
+            "measuredAt": "2026-12-23"
+          },
+          "max": {
+            "outputTokensPerSecond": 71,
+            "effort": "max",
+            "measuredAt": "2026-12-23"
+          }
+        }
+      },
+      {
+        "name": "gpt-6-astra",
+        "label": "GPT-6 Astra",
+        "modelFamily": "GPT",
+        "inputCostPerMillionTokens": 10,
+        "outputCostPerMillionTokens": 50,
+        "cachedInputCostPerMillionTokens": 1,
+        "cacheCreationCostPerMillionTokens": 12.5,
+        "longContextCost": {
+          "inputCostPerMillionTokens": 20,
+          "outputCostPerMillionTokens": 75,
+          "thresholdTokens": 272000,
+          "cachedInputCostPerMillionTokens": 2,
+          "cacheCreationCostPerMillionTokens": 25
+        },
+        "contextWindowTokens": 1050000,
+        "maxOutputTokens": 128000,
+        "modalities": ["image", "pdf"],
+        "supportsReasoning": true,
+        "efforts": ["minimal", "low", "medium", "high", "xhigh", "max"],
+        "benchmark": {
+          "outputTokensPerSecond": 68,
+          "effort": "xhigh",
+          "measuredAt": "2026-12-23"
+        },
+        "benchmarkByEffort": {
+          "low": {
+            "outputTokensPerSecond": 66,
+            "effort": "low",
+            "measuredAt": "2026-12-23"
+          },
+          "medium": {
+            "outputTokensPerSecond": 74,
+            "effort": "medium",
+            "measuredAt": "2026-12-23"
+          },
+          "high": {
+            "outputTokensPerSecond": 68,
+            "effort": "high",
+            "measuredAt": "2026-12-23"
+          },
+          "xhigh": {
+            "outputTokensPerSecond": 68,
+            "effort": "xhigh",
+            "measuredAt": "2026-12-23"
+          },
+          "max": {
+            "outputTokensPerSecond": 66,
+            "effort": "max",
+            "measuredAt": "2026-12-23"
+          }
+        }
+      },
+      {
+        "name": "gpt-6-astra-healthcare",
+        "label": "GPT-6 Astra Healthcare",
+        "modelFamily": "GPT",
+        "inputCostPerMillionTokens": 10,
+        "outputCostPerMillionTokens": 50,
+        "cachedInputCostPerMillionTokens": 1,
+        "longContextCost": {
+          "inputCostPerMillionTokens": 20,
+          "outputCostPerMillionTokens": 75,
+          "thresholdTokens": 272000,
+          "cachedInputCostPerMillionTokens": 2
+        },
+        "contextWindowTokens": 1050000,
+        "maxOutputTokens": 128000,
+        "modalities": ["image", "pdf"],
+        "supportsReasoning": true
+      },
+      {
+        "name": "gpt-6-luna",
+        "label": "GPT-6 Luna",
+        "modelFamily": "GPT",
+        "inputCostPerMillionTokens": 0.1,
+        "outputCostPerMillionTokens": 0.5,
+        "cachedInputCostPerMillionTokens": 0.01,
+        "cacheCreationCostPerMillionTokens": 0.125,
+        "longContextCost": {
+          "inputCostPerMillionTokens": 0.2,
+          "outputCostPerMillionTokens": 0.75,
+          "thresholdTokens": 272000,
+          "cachedInputCostPerMillionTokens": 0.02,
+          "cacheCreationCostPerMillionTokens": 0.25
+        },
+        "contextWindowTokens": 1050000,
+        "maxOutputTokens": 128000,
+        "modalities": ["image", "pdf"],
+        "supportsReasoning": true,
+        "efforts": ["none", "low", "medium", "high", "xhigh", "max"],
+        "benchmark": {
+          "intelligenceIndex": 24,
+          "outputTokensPerSecond": 141,
+          "costPerTask": 0.27,
+          "effort": "max",
+          "measuredAt": "2026-12-23"
+        },
+        "benchmarkByEffort": {
+          "none": {
+            "intelligenceIndex": 9,
+            "outputTokensPerSecond": 117,
+            "costPerTask": 0.16,
+            "effort": "none",
+            "measuredAt": "2026-12-23"
+          },
+          "low": {
+            "intelligenceIndex": 9,
+            "outputTokensPerSecond": 116,
+            "costPerTask": 0.0048,
+            "effort": "low",
+            "measuredAt": "2026-12-23"
+          },
+          "medium": {
+            "intelligenceIndex": 16,
+            "outputTokensPerSecond": 128,
+            "costPerTask": 0.0524,
+            "effort": "medium",
+            "measuredAt": "2026-12-23"
+          },
+          "high": {
+            "intelligenceIndex": 19,
+            "outputTokensPerSecond": 132,
+            "costPerTask": 0.11,
+            "effort": "high",
+            "measuredAt": "2026-12-23"
+          },
+          "xhigh": {
+            "intelligenceIndex": 21,
+            "outputTokensPerSecond": 130,
+            "costPerTask": 0.16,
+            "effort": "xhigh",
+            "measuredAt": "2026-12-23"
+          },
+          "max": {
+            "intelligenceIndex": 24,
+            "outputTokensPerSecond": 141,
+            "costPerTask": 0.27,
+            "effort": "max",
+            "measuredAt": "2026-12-23"
+          }
+        }
+      },
+      {
+        "name": "gpt-6-luna-healthcare",
+        "label": "GPT-6 Luna Healthcare",
+        "modelFamily": "GPT",
+        "inputCostPerMillionTokens": 0.1,
+        "outputCostPerMillionTokens": 0.5,
+        "cachedInputCostPerMillionTokens": 0.01,
+        "cacheCreationCostPerMillionTokens": 0.125,
+        "longContextCost": {
+          "inputCostPerMillionTokens": 0.2,
+          "outputCostPerMillionTokens": 0.75,
+          "thresholdTokens": 272000,
+          "cachedInputCostPerMillionTokens": 0.02,
+          "cacheCreationCostPerMillionTokens": 0.25
+        },
+        "contextWindowTokens": 1050000,
+        "maxOutputTokens": 128000,
+        "modalities": ["image", "pdf"],
+        "supportsReasoning": true
+      },
+      {
+        "name": "gpt-6-sol",
+        "label": "GPT-6 Sol",
+        "modelFamily": "GPT",
+        "inputCostPerMillionTokens": 2,
+        "outputCostPerMillionTokens": 10,
+        "cachedInputCostPerMillionTokens": 0.2,
+        "cacheCreationCostPerMillionTokens": 2.5,
+        "longContextCost": {
+          "inputCostPerMillionTokens": 4,
+          "outputCostPerMillionTokens": 15,
+          "thresholdTokens": 272000,
+          "cachedInputCostPerMillionTokens": 0.4,
+          "cacheCreationCostPerMillionTokens": 5
+        },
+        "contextWindowTokens": 1050000,
+        "maxOutputTokens": 128000,
+        "modalities": ["image", "pdf"],
+        "supportsReasoning": true,
+        "efforts": ["none", "low", "medium", "high", "xhigh", "max"],
+        "benchmark": {
+          "outputTokensPerSecond": 115,
+          "effort": "low",
+          "measuredAt": "2026-12-23"
+        },
+        "benchmarkByEffort": {
+          "none": {
+            "outputTokensPerSecond": 118,
+            "effort": "none",
+            "measuredAt": "2026-12-23"
+          },
+          "low": {
+            "outputTokensPerSecond": 115,
+            "effort": "low",
+            "measuredAt": "2026-12-23"
+          },
+          "high": {
+            "outputTokensPerSecond": 126,
+            "effort": "high",
+            "measuredAt": "2026-12-23"
+          },
+          "xhigh": {
+            "outputTokensPerSecond": 127,
+            "effort": "xhigh",
+            "measuredAt": "2026-12-23"
+          },
+          "max": {
+            "outputTokensPerSecond": 136,
+            "effort": "max",
+            "measuredAt": "2026-12-23"
+          }
+        }
+      },
+      {
+        "name": "gpt-6.1-sol",
+        "label": "GPT-6.1 Sol",
+        "modelFamily": "GPT",
+        "inputCostPerMillionTokens": 2,
+        "outputCostPerMillionTokens": 10,
+        "cachedInputCostPerMillionTokens": 0.1,
+        "cacheCreationCostPerMillionTokens": 2.5,
+        "longContextCost": {
+          "inputCostPerMillionTokens": 4,
+          "outputCostPerMillionTokens": 15,
+          "thresholdTokens": 272000,
+          "cachedInputCostPerMillionTokens": 0.2,
+          "cacheCreationCostPerMillionTokens": 5
+        },
+        "contextWindowTokens": 1050000,
+        "maxOutputTokens": 128000,
+        "modalities": ["image", "pdf"],
+        "supportsReasoning": true,
+        "benchmark": {
+          "outputTokensPerSecond": 49,
+          "effort": "xhigh",
+          "measuredAt": "2026-12-23"
+        }
+      },
+      {
+        "name": "gpt-6.1-sol-healthcare",
+        "label": "GPT-6.1 Sol Healthcare",
+        "modelFamily": "GPT",
+        "inputCostPerMillionTokens": 2,
+        "outputCostPerMillionTokens": 10,
+        "cachedInputCostPerMillionTokens": 0.1,
+        "longContextCost": {
+          "inputCostPerMillionTokens": 4,
+          "outputCostPerMillionTokens": 15,
+          "thresholdTokens": 272000,
+          "cachedInputCostPerMillionTokens": 0.2
+        },
+        "contextWindowTokens": 1050000,
+        "maxOutputTokens": 128000,
+        "modalities": ["image", "pdf"],
+        "supportsReasoning": true
+      },
+      {
+        "name": "gpt-6.1-terra",
+        "label": "GPT-6.1 Terra",
+        "modelFamily": "GPT",
+        "inputCostPerMillionTokens": 1,
+        "outputCostPerMillionTokens": 5,
+        "cachedInputCostPerMillionTokens": 0.05,
+        "cacheCreationCostPerMillionTokens": 1.25,
+        "longContextCost": {
+          "inputCostPerMillionTokens": 2,
+          "outputCostPerMillionTokens": 7.5,
+          "thresholdTokens": 272000,
+          "cachedInputCostPerMillionTokens": 0.1,
+          "cacheCreationCostPerMillionTokens": 2.5
+        },
+        "contextWindowTokens": 1050000,
+        "maxOutputTokens": 128000,
+        "modalities": ["image", "pdf"],
+        "supportsReasoning": true,
+        "benchmark": {
+          "intelligenceIndex": 47,
+          "outputTokensPerSecond": 64,
+          "costPerTask": 1.08,
+          "effort": "max",
+          "measuredAt": "2026-12-23"
+        }
+      },
+      {
+        "name": "gpt-6.1-terra-healthcare",
+        "label": "GPT-6.1 Terra Healthcare",
+        "modelFamily": "GPT",
+        "inputCostPerMillionTokens": 1,
+        "outputCostPerMillionTokens": 5,
+        "cachedInputCostPerMillionTokens": 0.05,
+        "cacheCreationCostPerMillionTokens": 1.25,
+        "longContextCost": {
+          "inputCostPerMillionTokens": 2,
+          "outputCostPerMillionTokens": 7.5,
+          "thresholdTokens": 272000,
+          "cachedInputCostPerMillionTokens": 0.1,
+          "cacheCreationCostPerMillionTokens": 2.5
+        },
+        "contextWindowTokens": 1050000,
+        "maxOutputTokens": 128000,
+        "modalities": ["image", "pdf"],
+        "supportsReasoning": true
+      },
+      {
+        "name": "gpt-6.2-astra",
+        "label": "GPT-6.2 Astra",
+        "modelFamily": "GPT",
+        "inputCostPerMillionTokens": 8,
+        "outputCostPerMillionTokens": 40,
+        "cachedInputCostPerMillionTokens": 0.4,
+        "cacheCreationCostPerMillionTokens": 10,
+        "longContextCost": {
+          "inputCostPerMillionTokens": 16,
+          "outputCostPerMillionTokens": 60,
+          "thresholdTokens": 272000,
+          "cachedInputCostPerMillionTokens": 0.8,
+          "cacheCreationCostPerMillionTokens": 20
+        },
+        "contextWindowTokens": 1050000,
+        "maxOutputTokens": 128000,
+        "modalities": ["image", "pdf"],
+        "supportsReasoning": true,
+        "benchmark": {
+          "outputTokensPerSecond": 56,
+          "effort": "xhigh",
+          "measuredAt": "2026-12-23"
+        }
+      },
+      {
+        "name": "gpt-6.2-astra-healthcare",
+        "label": "GPT-6.2 Astra Healthcare",
+        "modelFamily": "GPT",
+        "inputCostPerMillionTokens": 8,
+        "outputCostPerMillionTokens": 40,
+        "cachedInputCostPerMillionTokens": 0.4,
+        "cacheCreationCostPerMillionTokens": 10,
+        "longContextCost": {
+          "inputCostPerMillionTokens": 16,
+          "outputCostPerMillionTokens": 60,
+          "thresholdTokens": 272000,
+          "cachedInputCostPerMillionTokens": 0.8,
+          "cacheCreationCostPerMillionTokens": 20
+        },
+        "contextWindowTokens": 1050000,
+        "maxOutputTokens": 128000,
+        "modalities": ["image", "pdf"],
+        "supportsReasoning": true
+      },
+      {
+        "name": "gpt-6.2-sol",
+        "label": "GPT-6.2 Sol",
+        "modelFamily": "GPT",
+        "inputCostPerMillionTokens": 2,
+        "outputCostPerMillionTokens": 10,
+        "cachedInputCostPerMillionTokens": 0.1,
+        "cacheCreationCostPerMillionTokens": 2.5,
+        "longContextCost": {
+          "inputCostPerMillionTokens": 4,
+          "outputCostPerMillionTokens": 15,
+          "thresholdTokens": 272000,
+          "cachedInputCostPerMillionTokens": 0.2,
+          "cacheCreationCostPerMillionTokens": 5
+        },
+        "contextWindowTokens": 1050000,
+        "maxOutputTokens": 128000,
+        "modalities": ["image", "pdf"],
+        "supportsReasoning": true,
+        "benchmark": {
+          "intelligenceIndex": 54,
+          "outputTokensPerSecond": 66,
+          "costPerTask": 1.14,
+          "effort": "max",
+          "measuredAt": "2026-12-23"
+        }
+      },
+      {
+        "name": "gpt-6.2-sol-healthcare",
+        "label": "GPT-6.2 Sol Healthcare",
+        "modelFamily": "GPT",
+        "inputCostPerMillionTokens": 2,
+        "outputCostPerMillionTokens": 10,
+        "cachedInputCostPerMillionTokens": 0.1,
+        "cacheCreationCostPerMillionTokens": 2.5,
+        "longContextCost": {
+          "inputCostPerMillionTokens": 4,
+          "outputCostPerMillionTokens": 15,
+          "thresholdTokens": 272000,
+          "cachedInputCostPerMillionTokens": 0.2,
+          "cacheCreationCostPerMillionTokens": 5
+        },
+        "contextWindowTokens": 1050000,
+        "maxOutputTokens": 128000,
+        "modalities": ["image", "pdf"],
+        "supportsReasoning": true
+      },
+      {
+        "name": "gpt-6.3-astra",
+        "label": "GPT-6.3 Astra",
+        "modelFamily": "GPT",
+        "inputCostPerMillionTokens": 8,
+        "outputCostPerMillionTokens": 40,
+        "cachedInputCostPerMillionTokens": 0.4,
+        "cacheCreationCostPerMillionTokens": 10,
+        "longContextCost": {
+          "inputCostPerMillionTokens": 16,
+          "outputCostPerMillionTokens": 60,
+          "thresholdTokens": 272000,
+          "cachedInputCostPerMillionTokens": 0.8,
+          "cacheCreationCostPerMillionTokens": 20
+        },
+        "contextWindowTokens": 1050000,
+        "maxOutputTokens": 128000,
+        "modalities": ["image", "pdf", "audio"],
+        "supportsReasoning": true,
+        "benchmark": {
+          "intelligenceIndex": 61,
+          "outputTokensPerSecond": 53,
+          "costPerTask": 8.06,
+          "effort": "max",
+          "measuredAt": "2026-12-23"
+        }
+      },
+      {
+        "name": "gpt-6.3-astra-healthcare",
+        "label": "GPT-6.3 Astra Healthcare",
+        "modelFamily": "GPT",
+        "inputCostPerMillionTokens": 8,
+        "outputCostPerMillionTokens": 40,
+        "cachedInputCostPerMillionTokens": 0.4,
+        "cacheCreationCostPerMillionTokens": 10,
+        "longContextCost": {
+          "inputCostPerMillionTokens": 16,
+          "outputCostPerMillionTokens": 60,
+          "thresholdTokens": 272000,
+          "cachedInputCostPerMillionTokens": 0.8,
+          "cacheCreationCostPerMillionTokens": 20
+        },
+        "contextWindowTokens": 1050000,
+        "maxOutputTokens": 128000,
+        "modalities": ["image", "pdf", "audio"],
+        "supportsReasoning": true
+      },
+      {
+        "name": "gpt-daybreak-blue-latest",
+        "label": "Daybreak Blue",
+        "modelFamily": "GPT",
+        "inputCostPerMillionTokens": 5,
+        "outputCostPerMillionTokens": 30,
+        "cachedInputCostPerMillionTokens": 0.5,
+        "cacheCreationCostPerMillionTokens": 6.25,
+        "longContextCost": {
+          "inputCostPerMillionTokens": 10,
+          "outputCostPerMillionTokens": 45,
+          "thresholdTokens": 272000,
+          "cachedInputCostPerMillionTokens": 1,
+          "cacheCreationCostPerMillionTokens": 12.5
+        },
+        "contextWindowTokens": 1050000,
+        "maxOutputTokens": 128000,
+        "modalities": ["image", "pdf"],
+        "supportsReasoning": true,
+        "benchmark": {
+          "outputTokensPerSecond": 119,
+          "effort": "low",
+          "measuredAt": "2026-12-23"
+        },
+        "isDeprecated": true
+      },
+      {
+        "name": "gpt-daybreak-red-latest",
+        "label": "Daybreak Red",
+        "modelFamily": "GPT",
+        "inputCostPerMillionTokens": 12.5,
+        "outputCostPerMillionTokens": 75,
+        "cachedInputCostPerMillionTokens": 1.25,
+        "cacheCreationCostPerMillionTokens": 15.625,
+        "contextWindowTokens": 400000,
+        "maxOutputTokens": 128000,
+        "modalities": ["image"],
+        "supportsReasoning": true,
+        "isDeprecated": true
+      }
+    ]
+  },
+  "anthropic": {
+    "models": [
+      {
+        "name": "claude-fable-5",
+        "label": "Claude Fable 5",
+        "modelFamily": "CLAUDE",
+        "inputCostPerMillionTokens": 10,
+        "outputCostPerMillionTokens": 50,
+        "cachedInputCostPerMillionTokens": 1,
+        "cacheCreationCostPerMillionTokens": 12.5,
+        "contextWindowTokens": 1000000,
+        "maxOutputTokens": 128000,
+        "modalities": ["image", "pdf"],
+        "supportsReasoning": true,
+        "efforts": ["low", "medium", "high", "xhigh", "max"],
+        "benchmark": {
+          "outputTokensPerSecond": 92,
+          "effort": "max",
+          "measuredAt": "2026-12-23"
+        },
+        "benchmarkByEffort": {
+          "max": {
+            "outputTokensPerSecond": 92,
+            "effort": "max",
+            "measuredAt": "2026-12-23"
+          }
+        }
+      },
+      {
+        "name": "claude-fable-5-1",
+        "label": "Claude Fable 5.1",
+        "modelFamily": "CLAUDE",
+        "inputCostPerMillionTokens": 10,
+        "outputCostPerMillionTokens": 50,
+        "cachedInputCostPerMillionTokens": 0.25,
+        "cacheCreationCostPerMillionTokens": 12.5,
+        "contextWindowTokens": 1000000,
+        "maxOutputTokens": 128000,
+        "modalities": ["image", "pdf"],
+        "supportsReasoning": true,
+        "efforts": ["low", "medium", "high", "xhigh", "max"],
+        "benchmark": {
+          "outputTokensPerSecond": 87,
+          "effort": "low",
+          "measuredAt": "2026-12-23"
+        },
+        "benchmarkByEffort": {
+          "low": {
+            "outputTokensPerSecond": 87,
+            "effort": "low",
+            "measuredAt": "2026-12-23"
+          },
+          "medium": {
+            "outputTokensPerSecond": 85,
+            "effort": "medium",
+            "measuredAt": "2026-12-23"
+          },
+          "high": {
+            "outputTokensPerSecond": 86,
+            "effort": "high",
+            "measuredAt": "2026-12-23"
+          },
+          "xhigh": {
+            "outputTokensPerSecond": 87,
+            "effort": "xhigh",
+            "measuredAt": "2026-12-23"
+          },
+          "max": {
+            "outputTokensPerSecond": 89,
+            "effort": "max",
+            "measuredAt": "2026-12-23"
+          }
+        }
+      },
+      {
+        "name": "claude-fable-5-2",
+        "label": "Claude Fable 5.2",
+        "modelFamily": "CLAUDE",
+        "inputCostPerMillionTokens": 8,
+        "outputCostPerMillionTokens": 40,
+        "cachedInputCostPerMillionTokens": 0.2,
+        "cacheCreationCostPerMillionTokens": 10,
+        "contextWindowTokens": 1000000,
+        "maxOutputTokens": 128000,
+        "modalities": ["image", "pdf"],
+        "supportsReasoning": true,
+        "benchmark": {
+          "intelligenceIndex": 62,
+          "outputTokensPerSecond": 109,
+          "costPerTask": 32.63,
+          "effort": "max",
+          "measuredAt": "2026-12-23"
+        }
+      },
+      {
+        "name": "claude-haiku-4-5",
+        "label": "Claude Haiku 4.5 (latest)",
+        "modelFamily": "CLAUDE",
+        "inputCostPerMillionTokens": 1,
+        "outputCostPerMillionTokens": 5,
+        "cachedInputCostPerMillionTokens": 0.1,
+        "cacheCreationCostPerMillionTokens": 1.25,
+        "contextWindowTokens": 200000,
+        "maxOutputTokens": 64000,
+        "modalities": ["image", "pdf"],
+        "supportsReasoning": true
+      },
+      {
+        "name": "claude-haiku-4-5-20251001",
+        "label": "Claude Haiku 4.5",
+        "modelFamily": "CLAUDE",
+        "inputCostPerMillionTokens": 1,
+        "outputCostPerMillionTokens": 5,
+        "cachedInputCostPerMillionTokens": 0.1,
+        "cacheCreationCostPerMillionTokens": 1.25,
+        "contextWindowTokens": 200000,
+        "maxOutputTokens": 64000,
+        "modalities": ["image", "pdf"],
+        "supportsReasoning": true
+      },
+      {
+        "name": "claude-haiku-5-5",
+        "label": "Claude Haiku 5.5",
+        "modelFamily": "CLAUDE",
+        "inputCostPerMillionTokens": 0.1,
+        "outputCostPerMillionTokens": 0.5,
+        "cachedInputCostPerMillionTokens": 0.01,
+        "cacheCreationCostPerMillionTokens": 0.125,
+        "longContextCost": {
+          "inputCostPerMillionTokens": 0.5,
+          "outputCostPerMillionTokens": 2.5,
+          "thresholdTokens": 100000,
+          "cachedInputCostPerMillionTokens": 0.05,
+          "cacheCreationCostPerMillionTokens": 0.625
+        },
+        "contextWindowTokens": 1000000,
+        "maxOutputTokens": 128000,
+        "modalities": ["image", "pdf"],
+        "supportsReasoning": true,
+        "efforts": ["low", "medium", "high", "xhigh", "max"],
+        "benchmark": {
+          "intelligenceIndex": 34,
+          "outputTokensPerSecond": 258,
+          "costPerTask": 2.28,
+          "effort": "max",
+          "measuredAt": "2026-12-23"
+        },
+        "benchmarkByEffort": {
+          "low": {
+            "intelligenceIndex": 17,
+            "outputTokensPerSecond": 228,
+            "costPerTask": 0.18,
+            "effort": "low",
+            "measuredAt": "2026-12-23"
+          },
+          "medium": {
+            "intelligenceIndex": 22,
+            "outputTokensPerSecond": 229,
+            "costPerTask": 0.46,
+            "effort": "medium",
+            "measuredAt": "2026-12-23"
+          },
+          "high": {
+            "intelligenceIndex": 26,
+            "outputTokensPerSecond": 229,
+            "costPerTask": 0.84,
+            "effort": "high",
+            "measuredAt": "2026-12-23"
+          },
+          "xhigh": {
+            "intelligenceIndex": 31,
+            "outputTokensPerSecond": 242,
+            "costPerTask": 1.33,
+            "effort": "xhigh",
+            "measuredAt": "2026-12-23"
+          },
+          "max": {
+            "intelligenceIndex": 34,
+            "outputTokensPerSecond": 258,
+            "costPerTask": 2.28,
+            "effort": "max",
+            "measuredAt": "2026-12-23"
+          }
+        }
+      },
+      {
+        "name": "claude-opus-4-5",
+        "label": "Claude Opus 4.5 (latest)",
+        "modelFamily": "CLAUDE",
+        "inputCostPerMillionTokens": 5,
+        "outputCostPerMillionTokens": 25,
+        "cachedInputCostPerMillionTokens": 0.5,
+        "cacheCreationCostPerMillionTokens": 6.25,
+        "contextWindowTokens": 200000,
+        "maxOutputTokens": 64000,
+        "modalities": ["image", "pdf"],
+        "supportsReasoning": true,
+        "efforts": ["low", "medium", "high"],
+        "benchmark": {
+          "outputTokensPerSecond": 65,
+          "measuredAt": "2026-12-23"
+        },
+        "isDeprecated": true
+      },
+      {
+        "name": "claude-opus-4-5-20251101",
+        "label": "Claude Opus 4.5",
+        "modelFamily": "CLAUDE",
+        "inputCostPerMillionTokens": 5,
+        "outputCostPerMillionTokens": 25,
+        "cachedInputCostPerMillionTokens": 0.5,
+        "cacheCreationCostPerMillionTokens": 6.25,
+        "contextWindowTokens": 200000,
+        "maxOutputTokens": 64000,
+        "modalities": ["image", "pdf"],
+        "supportsReasoning": true,
+        "efforts": ["low", "medium", "high"],
+        "benchmark": {
+          "outputTokensPerSecond": 65,
+          "measuredAt": "2026-12-23"
+        },
+        "isDeprecated": true
+      },
+      {
+        "name": "claude-opus-4-6",
+        "label": "Claude Opus 4.6",
+        "modelFamily": "CLAUDE",
+        "inputCostPerMillionTokens": 5,
+        "outputCostPerMillionTokens": 25,
+        "cachedInputCostPerMillionTokens": 0.5,
+        "cacheCreationCostPerMillionTokens": 6.25,
+        "contextWindowTokens": 1000000,
+        "maxOutputTokens": 128000,
+        "modalities": ["image", "pdf"],
+        "supportsReasoning": true,
+        "efforts": ["low", "medium", "high", "max"],
+        "benchmark": {
+          "outputTokensPerSecond": 54,
+          "effort": "high",
+          "measuredAt": "2026-12-23"
+        },
+        "benchmarkByEffort": {
+          "high": {
+            "outputTokensPerSecond": 54,
+            "effort": "high",
+            "measuredAt": "2026-12-23"
+          },
+          "max": {
+            "outputTokensPerSecond": 56,
+            "effort": "max",
+            "measuredAt": "2026-12-23"
+          }
+        }
+      },
+      {
+        "name": "claude-opus-4-7",
+        "label": "Claude Opus 4.7",
+        "modelFamily": "CLAUDE",
+        "inputCostPerMillionTokens": 5,
+        "outputCostPerMillionTokens": 25,
+        "cachedInputCostPerMillionTokens": 0.5,
+        "cacheCreationCostPerMillionTokens": 6.25,
+        "contextWindowTokens": 1000000,
+        "maxOutputTokens": 128000,
+        "modalities": ["image", "pdf"],
+        "supportsReasoning": true,
+        "efforts": ["low", "medium", "high", "xhigh", "max"],
+        "benchmark": {
+          "outputTokensPerSecond": 82,
+          "effort": "high",
+          "measuredAt": "2026-12-23"
+        },
+        "benchmarkByEffort": {
+          "high": {
+            "outputTokensPerSecond": 82,
+            "effort": "high",
+            "measuredAt": "2026-12-23"
+          },
+          "max": {
+            "outputTokensPerSecond": 88,
+            "effort": "max",
+            "measuredAt": "2026-12-23"
+          }
+        }
+      },
+      {
+        "name": "claude-opus-4-8",
+        "label": "Claude Opus 4.8",
+        "modelFamily": "CLAUDE",
+        "inputCostPerMillionTokens": 5,
+        "outputCostPerMillionTokens": 25,
+        "cachedInputCostPerMillionTokens": 0.5,
+        "cacheCreationCostPerMillionTokens": 6.25,
+        "contextWindowTokens": 1000000,
+        "maxOutputTokens": 128000,
+        "modalities": ["image", "pdf"],
+        "supportsReasoning": true,
+        "efforts": ["low", "medium", "high", "xhigh", "max"],
+        "benchmark": {
+          "outputTokensPerSecond": 89,
+          "effort": "max",
+          "measuredAt": "2026-12-23"
+        },
+        "benchmarkByEffort": {
+          "max": {
+            "outputTokensPerSecond": 89,
+            "effort": "max",
+            "measuredAt": "2026-12-23"
+          }
+        }
+      },
+      {
+        "name": "claude-opus-5",
+        "label": "Claude Opus 5",
+        "modelFamily": "CLAUDE",
+        "inputCostPerMillionTokens": 5,
+        "outputCostPerMillionTokens": 25,
+        "cachedInputCostPerMillionTokens": 0.5,
+        "cacheCreationCostPerMillionTokens": 6.25,
+        "contextWindowTokens": 1000000,
+        "maxOutputTokens": 128000,
+        "modalities": ["image", "pdf"],
+        "supportsReasoning": true,
+        "efforts": ["low", "medium", "high", "xhigh", "max"],
+        "benchmark": {
+          "outputTokensPerSecond": 83,
+          "effort": "xhigh",
+          "measuredAt": "2026-12-23"
+        },
+        "benchmarkByEffort": {
+          "low": {
+            "outputTokensPerSecond": 82,
+            "effort": "low",
+            "measuredAt": "2026-12-23"
+          },
+          "medium": {
+            "outputTokensPerSecond": 81,
+            "effort": "medium",
+            "measuredAt": "2026-12-23"
+          },
+          "high": {
+            "outputTokensPerSecond": 83,
+            "effort": "high",
+            "measuredAt": "2026-12-23"
+          },
+          "xhigh": {
+            "outputTokensPerSecond": 83,
+            "effort": "xhigh",
+            "measuredAt": "2026-12-23"
+          },
+          "max": {
+            "outputTokensPerSecond": 83,
+            "effort": "max",
+            "measuredAt": "2026-12-23"
+          }
+        }
+      },
+      {
+        "name": "claude-opus-5-5",
+        "label": "Claude Opus 5.5",
+        "modelFamily": "CLAUDE",
+        "inputCostPerMillionTokens": 4,
+        "outputCostPerMillionTokens": 20,
+        "cachedInputCostPerMillionTokens": 0.2,
+        "cacheCreationCostPerMillionTokens": 5,
+        "contextWindowTokens": 1000000,
+        "maxOutputTokens": 128000,
+        "modalities": ["image", "pdf"],
+        "supportsReasoning": true,
+        "efforts": ["low", "medium", "high", "xhigh", "max"],
+        "benchmark": {
+          "intelligenceIndex": 55,
+          "outputTokensPerSecond": 120,
+          "costPerTask": 12.22,
+          "effort": "max",
+          "measuredAt": "2026-12-23"
+        },
+        "benchmarkByEffort": {
+          "low": {
+            "intelligenceIndex": 32,
+            "outputTokensPerSecond": 112,
+            "costPerTask": 1.16,
+            "effort": "low",
+            "measuredAt": "2026-12-23"
+          },
+          "medium": {
+            "intelligenceIndex": 45,
+            "outputTokensPerSecond": 113,
+            "costPerTask": 2.91,
+            "effort": "medium",
+            "measuredAt": "2026-12-23"
+          },
+          "high": {
+            "intelligenceIndex": 48,
+            "outputTokensPerSecond": 112,
+            "costPerTask": 4.17,
+            "effort": "high",
+            "measuredAt": "2026-12-23"
+          },
+          "xhigh": {
+            "intelligenceIndex": 54,
+            "outputTokensPerSecond": 114,
+            "costPerTask": 7.4,
+            "effort": "xhigh",
+            "measuredAt": "2026-12-23"
+          },
+          "max": {
+            "intelligenceIndex": 55,
+            "outputTokensPerSecond": 120,
+            "costPerTask": 12.22,
+            "effort": "max",
+            "measuredAt": "2026-12-23"
+          }
+        }
+      },
+      {
+        "name": "claude-opus-5-6",
+        "label": "Claude Opus 5.6",
+        "modelFamily": "CLAUDE",
+        "inputCostPerMillionTokens": 4,
+        "outputCostPerMillionTokens": 20,
+        "cachedInputCostPerMillionTokens": 0.2,
+        "cacheCreationCostPerMillionTokens": 5,
+        "contextWindowTokens": 1000000,
+        "maxOutputTokens": 128000,
+        "modalities": ["image", "pdf"],
+        "supportsReasoning": true,
+        "efforts": ["low", "medium", "high", "xhigh", "max"],
+        "benchmark": {
+          "intelligenceIndex": 65,
+          "outputTokensPerSecond": 129,
+          "costPerTask": 11.56,
+          "effort": "max",
+          "measuredAt": "2026-12-23"
+        },
+        "benchmarkByEffort": {
+          "low": {
+            "intelligenceIndex": 59,
+            "outputTokensPerSecond": 122,
+            "costPerTask": 1.44,
+            "effort": "low",
+            "measuredAt": "2026-12-23"
+          },
+          "medium": {
+            "intelligenceIndex": 59,
+            "outputTokensPerSecond": 126,
+            "costPerTask": 1.62,
+            "effort": "medium",
+            "measuredAt": "2026-12-23"
+          },
+          "high": {
+            "intelligenceIndex": 61,
+            "outputTokensPerSecond": 130,
+            "costPerTask": 2.2,
+            "effort": "high",
+            "measuredAt": "2026-12-23"
+          },
+          "xhigh": {
+            "intelligenceIndex": 62,
+            "outputTokensPerSecond": 130,
+            "costPerTask": 3.48,
+            "effort": "xhigh",
+            "measuredAt": "2026-12-23"
+          },
+          "max": {
+            "intelligenceIndex": 65,
+            "outputTokensPerSecond": 129,
+            "costPerTask": 11.56,
+            "effort": "max",
+            "measuredAt": "2026-12-23"
+          }
+        }
+      },
+      {
+        "name": "claude-sonnet-4-6",
+        "label": "Claude Sonnet 4.6",
+        "modelFamily": "CLAUDE",
+        "inputCostPerMillionTokens": 3,
+        "outputCostPerMillionTokens": 15,
+        "cachedInputCostPerMillionTokens": 0.3,
+        "cacheCreationCostPerMillionTokens": 3.75,
+        "contextWindowTokens": 1000000,
+        "maxOutputTokens": 128000,
+        "modalities": ["image", "pdf"],
+        "supportsReasoning": true,
+        "efforts": ["low", "medium", "high", "max"],
+        "benchmark": {
+          "outputTokensPerSecond": 58,
+          "effort": "high",
+          "measuredAt": "2026-12-23"
+        },
+        "benchmarkByEffort": {
+          "low": {
+            "outputTokensPerSecond": 57,
+            "effort": "low",
+            "measuredAt": "2026-12-23"
+          },
+          "high": {
+            "outputTokensPerSecond": 58,
+            "effort": "high",
+            "measuredAt": "2026-12-23"
+          },
+          "max": {
+            "outputTokensPerSecond": 62,
+            "effort": "max",
+            "measuredAt": "2026-12-23"
+          }
+        }
+      },
+      {
+        "name": "claude-sonnet-5",
+        "label": "Claude Sonnet 5",
+        "modelFamily": "CLAUDE",
+        "inputCostPerMillionTokens": 2,
+        "outputCostPerMillionTokens": 10,
+        "cachedInputCostPerMillionTokens": 0.2,
+        "cacheCreationCostPerMillionTokens": 2.5,
+        "contextWindowTokens": 1000000,
+        "maxOutputTokens": 128000,
+        "modalities": ["image", "pdf"],
+        "supportsReasoning": true,
+        "efforts": ["low", "medium", "high", "xhigh", "max"],
+        "benchmark": {
+          "outputTokensPerSecond": 104,
+          "effort": "low",
+          "measuredAt": "2026-12-23"
+        },
+        "benchmarkByEffort": {
+          "low": {
+            "outputTokensPerSecond": 104,
+            "effort": "low",
+            "measuredAt": "2026-12-23"
+          },
+          "medium": {
+            "outputTokensPerSecond": 105,
+            "effort": "medium",
+            "measuredAt": "2026-12-23"
+          },
+          "high": {
+            "outputTokensPerSecond": 105,
+            "effort": "high",
+            "measuredAt": "2026-12-23"
+          },
+          "xhigh": {
+            "outputTokensPerSecond": 106,
+            "effort": "xhigh",
+            "measuredAt": "2026-12-23"
+          },
+          "max": {
+            "outputTokensPerSecond": 106,
+            "effort": "max",
+            "measuredAt": "2026-12-23"
+          }
+        }
+      },
+      {
+        "name": "claude-sonnet-5-5",
+        "label": "Claude Sonnet 5.5",
+        "modelFamily": "CLAUDE",
+        "inputCostPerMillionTokens": 2,
+        "outputCostPerMillionTokens": 10,
+        "cachedInputCostPerMillionTokens": 0.1,
+        "cacheCreationCostPerMillionTokens": 2.5,
+        "contextWindowTokens": 1000000,
+        "maxOutputTokens": 128000,
+        "modalities": ["image", "pdf"],
+        "supportsReasoning": true,
+        "efforts": ["low", "medium", "high", "xhigh", "max"],
+        "benchmark": {
+          "intelligenceIndex": 52,
+          "outputTokensPerSecond": 153,
+          "costPerTask": 12.25,
+          "effort": "max",
+          "measuredAt": "2026-12-23"
+        },
+        "benchmarkByEffort": {
+          "low": {
+            "intelligenceIndex": 23,
+            "outputTokensPerSecond": 135,
+            "costPerTask": 0.63,
+            "effort": "low",
+            "measuredAt": "2026-12-23"
+          },
+          "medium": {
+            "intelligenceIndex": 28,
+            "outputTokensPerSecond": 138,
+            "costPerTask": 0.94,
+            "effort": "medium",
+            "measuredAt": "2026-12-23"
+          },
+          "high": {
+            "intelligenceIndex": 38,
+            "outputTokensPerSecond": 142,
+            "costPerTask": 1.98,
+            "effort": "high",
+            "measuredAt": "2026-12-23"
+          },
+          "xhigh": {
+            "intelligenceIndex": 46,
+            "outputTokensPerSecond": 141,
+            "costPerTask": 4.96,
+            "effort": "xhigh",
+            "measuredAt": "2026-12-23"
+          },
+          "max": {
+            "intelligenceIndex": 52,
+            "outputTokensPerSecond": 153,
+            "costPerTask": 12.25,
+            "effort": "max",
+            "measuredAt": "2026-12-23"
+          }
+        }
+      },
+      {
+        "name": "claude-sonnet-5-6",
+        "label": "Claude Sonnet 5.6",
+        "modelFamily": "CLAUDE",
+        "inputCostPerMillionTokens": 2,
+        "outputCostPerMillionTokens": 10,
+        "cachedInputCostPerMillionTokens": 0.1,
+        "cacheCreationCostPerMillionTokens": 2.5,
+        "contextWindowTokens": 1000000,
+        "maxOutputTokens": 128000,
+        "modalities": ["image", "pdf"],
+        "supportsReasoning": true,
+        "efforts": ["low", "medium", "high", "xhigh", "max"],
+        "benchmark": {
+          "intelligenceIndex": 59,
+          "outputTokensPerSecond": 169,
+          "costPerTask": 7.89,
+          "effort": "max",
+          "measuredAt": "2026-12-23"
+        },
+        "benchmarkByEffort": {
+          "low": {
+            "intelligenceIndex": 46,
+            "outputTokensPerSecond": 156,
+            "costPerTask": 0.56,
+            "effort": "low",
+            "measuredAt": "2026-12-23"
+          },
+          "medium": {
+            "intelligenceIndex": 49,
+            "outputTokensPerSecond": 156,
+            "costPerTask": 0.74,
+            "effort": "medium",
+            "measuredAt": "2026-12-23"
+          },
+          "high": {
+            "intelligenceIndex": 54,
+            "outputTokensPerSecond": 162,
+            "costPerTask": 1.42,
+            "effort": "high",
+            "measuredAt": "2026-12-23"
+          },
+          "xhigh": {
+            "intelligenceIndex": 57,
+            "outputTokensPerSecond": 164,
+            "costPerTask": 2.83,
+            "effort": "xhigh",
+            "measuredAt": "2026-12-23"
+          },
+          "max": {
+            "intelligenceIndex": 59,
+            "outputTokensPerSecond": 169,
+            "costPerTask": 7.89,
+            "effort": "max",
+            "measuredAt": "2026-12-23"
+          }
+        }
+      }
+    ]
+  },
+  "google": {
+    "models": [
+      {
+        "name": "gemini-2.5-flash",
+        "label": "Gemini 2.5 Flash",
+        "modelFamily": "GEMINI",
+        "inputCostPerMillionTokens": 0.3,
+        "outputCostPerMillionTokens": 2.5,
+        "cachedInputCostPerMillionTokens": 0.03,
+        "contextWindowTokens": 1048576,
+        "maxOutputTokens": 65536,
+        "modalities": ["image", "audio", "video", "pdf"],
+        "supportsReasoning": true,
+        "benchmark": {
+          "outputTokensPerSecond": 310,
+          "measuredAt": "2026-12-23"
+        },
+        "isDeprecated": true
+      },
+      {
+        "name": "gemini-2.5-flash-lite",
+        "label": "Gemini 2.5 Flash-Lite",
+        "modelFamily": "GEMINI",
+        "inputCostPerMillionTokens": 0.1,
+        "outputCostPerMillionTokens": 0.4,
+        "cachedInputCostPerMillionTokens": 0.01,
+        "contextWindowTokens": 1048576,
+        "maxOutputTokens": 65536,
+        "modalities": ["image", "audio", "video", "pdf"],
+        "supportsReasoning": true,
+        "benchmark": {
+          "outputTokensPerSecond": 294,
+          "effort": "none",
+          "measuredAt": "2026-12-23"
+        }
+      },
+      {
+        "name": "gemini-2.5-pro",
+        "label": "Gemini 2.5 Pro",
+        "modelFamily": "GEMINI",
+        "inputCostPerMillionTokens": 1.5,
+        "outputCostPerMillionTokens": 7.5,
+        "cachedInputCostPerMillionTokens": 0.15,
+        "contextWindowTokens": 1048576,
+        "maxOutputTokens": 65536,
+        "modalities": ["image", "audio", "video", "pdf"],
+        "supportsReasoning": true,
+        "benchmark": {
+          "outputTokensPerSecond": 122,
+          "measuredAt": "2026-12-23"
+        },
+        "isDeprecated": true
+      },
+      {
+        "name": "gemini-3.1-flash-lite",
+        "label": "Gemini 3.1 Flash Lite",
+        "modelFamily": "GEMINI",
+        "inputCostPerMillionTokens": 0.25,
+        "outputCostPerMillionTokens": 1.5,
+        "cachedInputCostPerMillionTokens": 0.025,
+        "contextWindowTokens": 1048576,
+        "maxOutputTokens": 65536,
+        "modalities": ["image", "video", "audio", "pdf"],
+        "supportsReasoning": true,
+        "benchmark": {
+          "outputTokensPerSecond": 333,
+          "measuredAt": "2026-12-23"
+        }
+      },
+      {
+        "name": "gemini-3.5-flash",
+        "label": "Gemini 3.5 Flash",
+        "modelFamily": "GEMINI",
+        "inputCostPerMillionTokens": 1.5,
+        "outputCostPerMillionTokens": 7.5,
+        "cachedInputCostPerMillionTokens": 0.15,
+        "contextWindowTokens": 1048576,
+        "maxOutputTokens": 65536,
+        "modalities": ["image", "video", "audio", "pdf"],
+        "supportsReasoning": true,
+        "efforts": ["minimal", "low", "medium", "high"],
+        "benchmark": {
+          "outputTokensPerSecond": 147,
+          "effort": "high",
+          "measuredAt": "2026-12-23"
+        },
+        "benchmarkByEffort": {
+          "minimal": {
+            "outputTokensPerSecond": 154,
+            "effort": "minimal",
+            "measuredAt": "2026-12-23"
+          },
+          "medium": {
+            "outputTokensPerSecond": 144,
+            "effort": "medium",
+            "measuredAt": "2026-12-23"
+          },
+          "high": {
+            "outputTokensPerSecond": 147,
+            "effort": "high",
+            "measuredAt": "2026-12-23"
+          }
+        },
+        "isDeprecated": true
+      },
+      {
+        "name": "gemini-3.5-flash-lite",
+        "label": "Gemini 3.5 Flash Lite",
+        "modelFamily": "GEMINI",
+        "inputCostPerMillionTokens": 0.3,
+        "outputCostPerMillionTokens": 2.5,
+        "cachedInputCostPerMillionTokens": 0.03,
+        "contextWindowTokens": 1048576,
+        "maxOutputTokens": 65536,
+        "modalities": ["image", "video", "audio", "pdf"],
+        "supportsReasoning": true,
+        "efforts": ["minimal", "low", "medium", "high"],
+        "benchmark": {
+          "outputTokensPerSecond": 331,
+          "measuredAt": "2026-12-23"
+        }
+      },
+      {
+        "name": "gemini-3.6-flash",
+        "label": "Gemini 3.6 Flash",
+        "modelFamily": "GEMINI",
+        "inputCostPerMillionTokens": 1.5,
+        "outputCostPerMillionTokens": 7.5,
+        "cachedInputCostPerMillionTokens": 0.15,
+        "contextWindowTokens": 1048576,
+        "maxOutputTokens": 65536,
+        "modalities": ["image", "video", "audio", "pdf"],
+        "supportsReasoning": true,
+        "efforts": ["minimal", "low", "medium", "high"],
+        "benchmark": {
+          "outputTokensPerSecond": 164,
+          "effort": "high",
+          "measuredAt": "2026-12-23"
+        },
+        "benchmarkByEffort": {
+          "high": {
+            "outputTokensPerSecond": 164,
+            "effort": "high",
+            "measuredAt": "2026-12-23"
+          }
+        }
+      },
+      {
+        "name": "gemini-3.7-flash",
+        "label": "Gemini 3.7 Flash",
+        "modelFamily": "GEMINI",
+        "inputCostPerMillionTokens": 1.5,
+        "outputCostPerMillionTokens": 7.5,
+        "cachedInputCostPerMillionTokens": 0.15,
+        "contextWindowTokens": 1048576,
+        "maxOutputTokens": 65536,
+        "modalities": ["image", "video", "audio", "pdf"],
+        "supportsReasoning": true,
+        "isDeprecated": true,
+        "efforts": ["low", "medium", "high"]
+      },
+      {
+        "name": "gemini-3.8-flash",
+        "label": "Gemini 3.8 Flash",
+        "modelFamily": "GEMINI",
+        "inputCostPerMillionTokens": 1.5,
+        "outputCostPerMillionTokens": 7.5,
+        "cachedInputCostPerMillionTokens": 0.15,
+        "contextWindowTokens": 1048576,
+        "maxOutputTokens": 65536,
+        "modalities": ["image", "video", "audio", "pdf"],
+        "supportsReasoning": true,
+        "efforts": ["low", "medium", "high"],
+        "benchmark": {
+          "outputTokensPerSecond": 120,
+          "effort": "medium",
+          "measuredAt": "2026-12-23"
+        },
+        "benchmarkByEffort": {
+          "low": {
+            "outputTokensPerSecond": 110,
+            "effort": "low",
+            "measuredAt": "2026-12-23"
+          },
+          "medium": {
+            "outputTokensPerSecond": 120,
+            "effort": "medium",
+            "measuredAt": "2026-12-23"
+          },
+          "high": {
+            "outputTokensPerSecond": 122,
+            "effort": "high",
+            "measuredAt": "2026-12-23"
+          }
+        }
+      },
+      {
+        "name": "gemini-4-argon",
+        "label": "Gemini 4 Argon",
+        "modelFamily": "GEMINI",
+        "inputCostPerMillionTokens": 4,
+        "outputCostPerMillionTokens": 20,
+        "cachedInputCostPerMillionTokens": 0.2,
+        "contextWindowTokens": 1048576,
+        "maxOutputTokens": 32768,
+        "modalities": ["image", "video", "audio", "pdf"],
+        "supportsReasoning": true,
+        "benchmark": {
+          "outputTokensPerSecond": 89,
+          "effort": "medium",
+          "measuredAt": "2026-12-23"
+        },
+        "isDeprecated": true
+      },
+      {
+        "name": "gemini-4-carbon",
+        "label": "Gemini 4 Carbon",
+        "modelFamily": "GEMINI",
+        "inputCostPerMillionTokens": 4,
+        "outputCostPerMillionTokens": 20,
+        "cachedInputCostPerMillionTokens": 0.2,
+        "contextWindowTokens": 1048576,
+        "maxOutputTokens": 32768,
+        "modalities": ["image", "video", "audio", "pdf"],
+        "supportsReasoning": true,
+        "benchmark": {
+          "intelligenceIndex": 55,
+          "outputTokensPerSecond": 93,
+          "costPerTask": 8.8,
+          "effort": "high",
+          "measuredAt": "2026-12-23"
+        }
+      },
+      {
+        "name": "gemini-4-hydrogen",
+        "label": "Gemini 4 Hydrogen",
+        "modelFamily": "GEMINI",
+        "inputCostPerMillionTokens": 1.5,
+        "outputCostPerMillionTokens": 7.5,
+        "cachedInputCostPerMillionTokens": 0.075,
+        "contextWindowTokens": 1048576,
+        "maxOutputTokens": 65536,
+        "modalities": ["image", "video", "audio", "pdf"],
+        "supportsReasoning": true,
+        "benchmark": {
+          "intelligenceIndex": 50,
+          "outputTokensPerSecond": 225,
+          "costPerTask": 3.61,
+          "effort": "xhigh",
+          "measuredAt": "2026-12-23"
+        }
+      },
+      {
+        "name": "gemini-4-neon",
+        "label": "Gemini 4 Neon",
+        "modelFamily": "GEMINI",
+        "inputCostPerMillionTokens": 3,
+        "outputCostPerMillionTokens": 15,
+        "cachedInputCostPerMillionTokens": 0.15,
+        "contextWindowTokens": 1048576,
+        "maxOutputTokens": 65536,
+        "modalities": ["image", "video", "audio", "pdf"],
+        "supportsReasoning": true,
+        "benchmark": {
+          "intelligenceIndex": 59,
+          "outputTokensPerSecond": 133,
+          "costPerTask": 7.52,
+          "effort": "xhigh",
+          "measuredAt": "2026-12-23"
+        }
+      },
+      {
+        "name": "gemini-flash-latest",
+        "label": "Gemini Flash Latest",
+        "modelFamily": "GEMINI",
+        "inputCostPerMillionTokens": 1.5,
+        "outputCostPerMillionTokens": 7.5,
+        "cachedInputCostPerMillionTokens": 0.15,
+        "contextWindowTokens": 1048576,
+        "maxOutputTokens": 65536,
+        "modalities": ["image", "video", "audio", "pdf"],
+        "supportsReasoning": true,
+        "benchmark": {
+          "outputTokensPerSecond": 120,
+          "effort": "medium",
+          "measuredAt": "2026-12-23"
+        }
+      },
+      {
+        "name": "gemini-flash-lite-latest",
+        "label": "Gemini Flash-Lite Latest",
+        "modelFamily": "GEMINI",
+        "inputCostPerMillionTokens": 0.3,
+        "outputCostPerMillionTokens": 2.5,
+        "cachedInputCostPerMillionTokens": 0.03,
+        "contextWindowTokens": 1048576,
+        "maxOutputTokens": 65536,
+        "modalities": ["image", "video", "audio", "pdf"],
+        "supportsReasoning": true,
+        "benchmark": {
+          "outputTokensPerSecond": 331,
+          "measuredAt": "2026-12-23"
+        }
+      },
+      {
+        "name": "gemini-helium",
+        "label": "Gemini Helium",
+        "modelFamily": "GEMINI",
+        "inputCostPerMillionTokens": 1.5,
+        "outputCostPerMillionTokens": 7.5,
+        "cachedInputCostPerMillionTokens": 0.075,
+        "contextWindowTokens": 1048576,
+        "maxOutputTokens": 65536,
+        "modalities": ["image", "video", "audio", "pdf"],
+        "supportsReasoning": true,
+        "benchmark": {
+          "intelligenceIndex": 55,
+          "outputTokensPerSecond": 234,
+          "costPerTask": 3.8,
+          "effort": "xhigh",
+          "measuredAt": "2026-12-23"
+        }
+      },
+      {
+        "name": "gemini-pro-latest",
+        "label": "Gemini Pro Latest",
+        "modelFamily": "GEMINI",
+        "inputCostPerMillionTokens": 2,
+        "outputCostPerMillionTokens": 12,
+        "cachedInputCostPerMillionTokens": 0.2,
+        "longContextCost": {
+          "inputCostPerMillionTokens": 4,
+          "outputCostPerMillionTokens": 18,
+          "thresholdTokens": 200000,
+          "cachedInputCostPerMillionTokens": 0.4
+        },
+        "contextWindowTokens": 1048576,
+        "maxOutputTokens": 65536,
+        "modalities": ["image", "video", "audio", "pdf"],
+        "supportsReasoning": true
+      },
+      {
+        "name": "gemma-4-26b-a4b-it",
+        "label": "Gemma 4 26B A4B IT",
+        "modelFamily": "GEMINI",
+        "inputCostPerMillionTokens": 0,
+        "outputCostPerMillionTokens": 0,
+        "contextWindowTokens": 262144,
+        "maxOutputTokens": 32768,
+        "modalities": ["image"],
+        "supportsReasoning": true
+      },
+      {
+        "name": "gemma-4-31b-it",
+        "label": "Gemma 4 31B IT",
+        "modelFamily": "GEMINI",
+        "inputCostPerMillionTokens": 0,
+        "outputCostPerMillionTokens": 0,
+        "contextWindowTokens": 262144,
+        "maxOutputTokens": 32768,
+        "modalities": ["image"],
+        "supportsReasoning": true
+      }
+    ]
+  },
+  "mistral": {
+    "models": [
+      {
+        "name": "codestral-2508",
+        "label": "Codestral 25.08",
+        "modelFamily": "MISTRAL",
+        "inputCostPerMillionTokens": 0.3,
+        "outputCostPerMillionTokens": 0.9,
+        "cachedInputCostPerMillionTokens": 0.03,
+        "contextWindowTokens": 256000,
+        "maxOutputTokens": 8192,
+        "modalities": ["pdf"],
+        "isDeprecated": true
+      },
+      {
+        "name": "codestral-latest",
+        "label": "Codestral (latest)",
+        "modelFamily": "MISTRAL",
+        "inputCostPerMillionTokens": 0.3,
+        "outputCostPerMillionTokens": 0.9,
+        "cachedInputCostPerMillionTokens": 0.03,
+        "contextWindowTokens": 256000,
+        "maxOutputTokens": 4096,
+        "modalities": ["pdf"],
+        "isDeprecated": true
+      },
+      {
+        "name": "magistral-medium-latest",
+        "label": "Magistral Medium (latest)",
+        "modelFamily": "MISTRAL",
+        "inputCostPerMillionTokens": 1.5,
+        "outputCostPerMillionTokens": 7.5,
+        "cachedInputCostPerMillionTokens": 0.15,
+        "contextWindowTokens": 262144,
+        "maxOutputTokens": 262144,
+        "modalities": ["image", "pdf"],
+        "supportsReasoning": true,
+        "isDeprecated": true
+      },
+      {
+        "name": "ministral-14b-2512",
+        "label": "Ministral 3 14B",
+        "modelFamily": "MISTRAL",
+        "inputCostPerMillionTokens": 0.2,
+        "outputCostPerMillionTokens": 0.2,
+        "cachedInputCostPerMillionTokens": 0.02,
+        "contextWindowTokens": 262144,
+        "maxOutputTokens": 262144,
+        "modalities": ["image", "pdf"]
+      },
+      {
+        "name": "ministral-14b-latest",
+        "label": "Ministral 3 14B (latest)",
+        "modelFamily": "MISTRAL",
+        "inputCostPerMillionTokens": 0.2,
+        "outputCostPerMillionTokens": 0.2,
+        "cachedInputCostPerMillionTokens": 0.02,
+        "contextWindowTokens": 262144,
+        "maxOutputTokens": 262144,
+        "modalities": ["image", "pdf"]
+      },
+      {
+        "name": "ministral-3b-2512",
+        "label": "Ministral 3 3B",
+        "modelFamily": "MISTRAL",
+        "inputCostPerMillionTokens": 0.1,
+        "outputCostPerMillionTokens": 0.1,
+        "cachedInputCostPerMillionTokens": 0.01,
+        "contextWindowTokens": 131072,
+        "maxOutputTokens": 131072,
+        "modalities": ["image", "pdf"]
+      },
+      {
+        "name": "ministral-3b-latest",
+        "label": "Ministral 3 3B (latest)",
+        "modelFamily": "MISTRAL",
+        "inputCostPerMillionTokens": 0.1,
+        "outputCostPerMillionTokens": 0.1,
+        "cachedInputCostPerMillionTokens": 0.01,
+        "contextWindowTokens": 131072,
+        "maxOutputTokens": 131072,
+        "modalities": ["image", "pdf"]
+      },
+      {
+        "name": "ministral-8b-2512",
+        "label": "Ministral 3 8B",
+        "modelFamily": "MISTRAL",
+        "inputCostPerMillionTokens": 0.15,
+        "outputCostPerMillionTokens": 0.15,
+        "cachedInputCostPerMillionTokens": 0.015,
+        "contextWindowTokens": 262144,
+        "maxOutputTokens": 262144,
+        "modalities": ["image", "pdf"]
+      },
+      {
+        "name": "ministral-8b-latest",
+        "label": "Ministral 3 8B (latest)",
+        "modelFamily": "MISTRAL",
+        "inputCostPerMillionTokens": 0.15,
+        "outputCostPerMillionTokens": 0.15,
+        "cachedInputCostPerMillionTokens": 0.015,
+        "contextWindowTokens": 262144,
+        "maxOutputTokens": 262144,
+        "modalities": ["image", "pdf"]
+      },
+      {
+        "name": "mistral-large-2512",
+        "label": "Mistral Large 3",
+        "modelFamily": "MISTRAL",
+        "inputCostPerMillionTokens": 0.5,
+        "outputCostPerMillionTokens": 1.5,
+        "cachedInputCostPerMillionTokens": 0.05,
+        "contextWindowTokens": 262144,
+        "maxOutputTokens": 262144,
+        "modalities": ["image", "pdf"],
+        "isDeprecated": true
+      },
+      {
+        "name": "mistral-large-4",
+        "label": "Mistral Large 4",
+        "modelFamily": "MISTRAL",
+        "inputCostPerMillionTokens": 0.7,
+        "outputCostPerMillionTokens": 2.1,
+        "cachedInputCostPerMillionTokens": 0.07,
+        "contextWindowTokens": 1048576,
+        "maxOutputTokens": 262144,
+        "modalities": ["image", "pdf"],
+        "supportsReasoning": true,
+        "benchmark": {
+          "intelligenceIndex": 24,
+          "outputTokensPerSecond": 112,
+          "costPerTask": 2.77,
+          "effort": "high",
+          "measuredAt": "2026-12-23"
+        }
+      },
+      {
+        "name": "mistral-large-latest",
+        "label": "Mistral Large (latest)",
+        "modelFamily": "MISTRAL",
+        "inputCostPerMillionTokens": 0.7,
+        "outputCostPerMillionTokens": 2.1,
+        "cachedInputCostPerMillionTokens": 0.07,
+        "contextWindowTokens": 1048576,
+        "maxOutputTokens": 262144,
+        "modalities": ["image", "pdf"],
+        "supportsReasoning": true,
+        "benchmark": {
+          "intelligenceIndex": 24,
+          "outputTokensPerSecond": 112,
+          "costPerTask": 2.77,
+          "effort": "high",
+          "measuredAt": "2026-12-23"
+        }
+      },
+      {
+        "name": "mistral-medium-2604",
+        "label": "Mistral Medium 3.5",
+        "modelFamily": "MISTRAL",
+        "inputCostPerMillionTokens": 1.5,
+        "outputCostPerMillionTokens": 7.5,
+        "cachedInputCostPerMillionTokens": 0.15,
+        "contextWindowTokens": 262144,
+        "maxOutputTokens": 262144,
+        "modalities": ["image", "pdf"],
+        "supportsReasoning": true,
+        "isDeprecated": true
+      },
+      {
+        "name": "mistral-medium-latest",
+        "label": "Mistral Medium (latest)",
+        "modelFamily": "MISTRAL",
+        "inputCostPerMillionTokens": 1.5,
+        "outputCostPerMillionTokens": 7.5,
+        "cachedInputCostPerMillionTokens": 0.15,
+        "contextWindowTokens": 262144,
+        "maxOutputTokens": 262144,
+        "modalities": ["image", "pdf"],
+        "supportsReasoning": true,
+        "isDeprecated": true
+      },
+      {
+        "name": "mistral-small-2603",
+        "label": "Mistral Small 4",
+        "modelFamily": "MISTRAL",
+        "inputCostPerMillionTokens": 0.15,
+        "outputCostPerMillionTokens": 0.6,
+        "cachedInputCostPerMillionTokens": 0.015,
+        "contextWindowTokens": 262144,
+        "maxOutputTokens": 256000,
+        "modalities": ["image", "pdf"],
+        "supportsReasoning": true
+      },
+      {
+        "name": "mistral-small-latest",
+        "label": "Mistral Small (latest)",
+        "modelFamily": "MISTRAL",
+        "inputCostPerMillionTokens": 0.15,
+        "outputCostPerMillionTokens": 0.6,
+        "cachedInputCostPerMillionTokens": 0.015,
+        "contextWindowTokens": 262144,
+        "maxOutputTokens": 256000,
+        "modalities": ["image", "pdf"],
+        "supportsReasoning": true,
+        "efforts": ["none", "high"]
+      },
+      {
+        "name": "voxtral-small-2507",
+        "label": "Voxtral Small",
+        "modelFamily": "MISTRAL",
+        "inputCostPerMillionTokens": 0.1,
+        "outputCostPerMillionTokens": 0.3,
+        "cachedInputCostPerMillionTokens": 0.01,
+        "contextWindowTokens": 32768,
+        "maxOutputTokens": 32000,
+        "modalities": ["audio", "pdf"]
+      },
+      {
+        "name": "voxtral-small-latest",
+        "label": "Voxtral Small (latest)",
+        "modelFamily": "MISTRAL",
+        "inputCostPerMillionTokens": 0.1,
+        "outputCostPerMillionTokens": 0.3,
+        "cachedInputCostPerMillionTokens": 0.01,
+        "contextWindowTokens": 32768,
+        "maxOutputTokens": 32000,
+        "modalities": ["audio", "pdf"]
+      },
+      {
+        "name": "zai-glm-5-3",
+        "label": "GLM-5.3",
+        "modelFamily": "MISTRAL",
+        "inputCostPerMillionTokens": 1.4,
+        "outputCostPerMillionTokens": 4.4,
+        "cachedInputCostPerMillionTokens": 0.14,
+        "contextWindowTokens": 1048576,
+        "maxOutputTokens": 131072,
+        "supportsReasoning": true
+      },
+      {
+        "name": "zai-glm-5-3-flash",
+        "label": "GLM-5.3-Flash",
+        "modelFamily": "MISTRAL",
+        "inputCostPerMillionTokens": 0.15,
+        "outputCostPerMillionTokens": 0.5,
+        "cachedInputCostPerMillionTokens": 0.03,
+        "contextWindowTokens": 1048576,
+        "maxOutputTokens": 131072,
+        "modalities": ["image", "pdf"],
+        "supportsReasoning": true
+      },
+      {
+        "name": "zai-glm-5-4",
+        "label": "GLM-5.4",
+        "modelFamily": "MISTRAL",
+        "inputCostPerMillionTokens": 1.4,
+        "outputCostPerMillionTokens": 4.4,
+        "cachedInputCostPerMillionTokens": 0.18,
+        "contextWindowTokens": 1048576,
+        "maxOutputTokens": 128000,
+        "modalities": ["image"],
+        "supportsReasoning": true
+      }
+    ]
+  },
+  "xai": {
+    "models": [
+      {
+        "name": "grok-4.20-0309-non-reasoning",
+        "label": "Grok 4.20 (Non-Reasoning)",
+        "modelFamily": "GROK",
+        "inputCostPerMillionTokens": 1.25,
+        "outputCostPerMillionTokens": 2.5,
+        "cachedInputCostPerMillionTokens": 0.2,
+        "longContextCost": {
+          "inputCostPerMillionTokens": 2.5,
+          "outputCostPerMillionTokens": 5,
+          "thresholdTokens": 200000,
+          "cachedInputCostPerMillionTokens": 0.4
+        },
+        "contextWindowTokens": 1000000,
+        "maxOutputTokens": 30000,
+        "modalities": ["image", "pdf"]
+      },
+      {
+        "name": "grok-4.20-0309-reasoning",
+        "label": "Grok 4.20 (Reasoning)",
+        "modelFamily": "GROK",
+        "inputCostPerMillionTokens": 1.25,
+        "outputCostPerMillionTokens": 2.5,
+        "cachedInputCostPerMillionTokens": 0.2,
+        "longContextCost": {
+          "inputCostPerMillionTokens": 2.5,
+          "outputCostPerMillionTokens": 5,
+          "thresholdTokens": 200000,
+          "cachedInputCostPerMillionTokens": 0.4
+        },
+        "contextWindowTokens": 1000000,
+        "maxOutputTokens": 30000,
+        "modalities": ["image", "pdf"],
+        "supportsReasoning": true
+      },
+      {
+        "name": "grok-4.3",
+        "label": "Grok 4.3",
+        "modelFamily": "GROK",
+        "inputCostPerMillionTokens": 1.25,
+        "outputCostPerMillionTokens": 2.5,
+        "cachedInputCostPerMillionTokens": 0.2,
+        "longContextCost": {
+          "inputCostPerMillionTokens": 2.5,
+          "outputCostPerMillionTokens": 5,
+          "thresholdTokens": 200000,
+          "cachedInputCostPerMillionTokens": 0.4
+        },
+        "contextWindowTokens": 1000000,
+        "maxOutputTokens": 30000,
+        "modalities": ["image", "pdf"],
+        "supportsReasoning": true,
+        "benchmark": {
+          "outputTokensPerSecond": 84,
+          "effort": "medium",
+          "measuredAt": "2026-12-23"
+        }
+      },
+      {
+        "name": "grok-4.5",
+        "label": "Grok 4.5",
+        "modelFamily": "GROK",
+        "inputCostPerMillionTokens": 2,
+        "outputCostPerMillionTokens": 6,
+        "cachedInputCostPerMillionTokens": 0.3,
+        "longContextCost": {
+          "inputCostPerMillionTokens": 4,
+          "outputCostPerMillionTokens": 12,
+          "thresholdTokens": 200000,
+          "cachedInputCostPerMillionTokens": 0.6
+        },
+        "contextWindowTokens": 500000,
+        "maxOutputTokens": 500000,
+        "modalities": ["image", "pdf"],
+        "supportsReasoning": true,
+        "efforts": ["low", "medium", "high"],
+        "benchmark": {
+          "outputTokensPerSecond": 103,
+          "effort": "high",
+          "measuredAt": "2026-12-23"
+        },
+        "benchmarkByEffort": {
+          "high": {
+            "outputTokensPerSecond": 103,
+            "effort": "high",
+            "measuredAt": "2026-12-23"
+          }
+        }
+      },
+      {
+        "name": "grok-4.6",
+        "label": "Grok 4.6",
+        "modelFamily": "GROK",
+        "inputCostPerMillionTokens": 2,
+        "outputCostPerMillionTokens": 6,
+        "cachedInputCostPerMillionTokens": 0.5,
+        "longContextCost": {
+          "inputCostPerMillionTokens": 4,
+          "outputCostPerMillionTokens": 12,
+          "thresholdTokens": 200000,
+          "cachedInputCostPerMillionTokens": 1
+        },
+        "contextWindowTokens": 500000,
+        "maxOutputTokens": 500000,
+        "modalities": ["image", "pdf"],
+        "supportsReasoning": true,
+        "efforts": ["low", "medium", "high", "xhigh"],
+        "benchmark": {
+          "outputTokensPerSecond": 99,
+          "effort": "medium",
+          "measuredAt": "2026-12-23"
+        },
+        "benchmarkByEffort": {
+          "low": {
+            "outputTokensPerSecond": 87,
+            "effort": "low",
+            "measuredAt": "2026-12-23"
+          },
+          "medium": {
+            "outputTokensPerSecond": 99,
+            "effort": "medium",
+            "measuredAt": "2026-12-23"
+          },
+          "high": {
+            "outputTokensPerSecond": 89,
+            "effort": "high",
+            "measuredAt": "2026-12-23"
+          },
+          "xhigh": {
+            "outputTokensPerSecond": 92,
+            "effort": "xhigh",
+            "measuredAt": "2026-12-23"
+          }
+        }
+      },
+      {
+        "name": "grok-4.7",
+        "label": "Grok 4.7",
+        "modelFamily": "GROK",
+        "inputCostPerMillionTokens": 2,
+        "outputCostPerMillionTokens": 6,
+        "cachedInputCostPerMillionTokens": 0.5,
+        "longContextCost": {
+          "inputCostPerMillionTokens": 4,
+          "outputCostPerMillionTokens": 12,
+          "thresholdTokens": 200000,
+          "cachedInputCostPerMillionTokens": 1
+        },
+        "contextWindowTokens": 500000,
+        "maxOutputTokens": 500000,
+        "modalities": ["image", "pdf"],
+        "supportsReasoning": true,
+        "benchmark": {
+          "intelligenceIndex": 34,
+          "outputTokensPerSecond": 66,
+          "costPerTask": 14.89,
+          "effort": "xhigh",
+          "measuredAt": "2026-12-23"
+        }
+      }
+    ]
+  },
+  "typesafe-ai": {
+    "models": [
+      {
+        "name": "jev-latest",
+        "label": "Jev",
+        "kind": "evaluation",
+        "description": "Structured decisions in one round trip: classification, routing, scoring and verification. Returns calibrated probabilities instead of text.",
+        "inputCostPerMillionTokens": 0.042,
+        "outputCostPerMillionTokens": 0,
+        "supportedQuestionTypes": ["choice", "score", "boolean"],
+        "maxCriteriaPerQuestion": 255,
+        "maxScoreLevels": 10,
+        "medianLatencyMs": 200
+      }
+    ]
+  }
+}
