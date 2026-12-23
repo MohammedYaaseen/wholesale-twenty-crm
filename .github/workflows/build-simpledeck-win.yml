@@ -19,8 +19,12 @@ jobs:
         working-directory: windows-desktop
 
     steps:
-      - name: Checkout repository
+      - name: Checkout SimpleDeck Desktop
         uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            windows-desktop
+          sparse-checkout-cone-mode: true
 
       - name: Setup Node.js 22
         uses: actions/setup-node@v4
