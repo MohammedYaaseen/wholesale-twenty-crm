@@ -1,0 +1,68 @@
+import { defineObject, FieldType } from 'twenty-sdk/define';
+
+import {
+  F_WA_ERROR,
+  F_WA_MODE,
+  F_WA_NAME,
+  F_WA_PHONE,
+  F_WA_PREVIEW,
+  F_WA_SENT_AT,
+  F_WA_STATUS,
+  OBJ_WHATSAPP_LOG,
+  OPT_50,
+  OPT_51,
+  OPT_52,
+  OPT_53,
+  OPT_54,
+  OPT_55,
+  WA_MODE_CLICK_TO_CHAT,
+  WA_MODE_CLOUD_API,
+  WA_STATUS_FAILED,
+  WA_STATUS_OPENED,
+  WA_STATUS_QUEUED,
+  WA_STATUS_SENT,
+} from 'src/constants/universal-identifiers';
+
+export default defineObject({
+  universalIdentifier: OBJ_WHATSAPP_LOG,
+  nameSingular: 'whatsappLog',
+  namePlural: 'whatsappLogs',
+  labelSingular: 'WhatsApp Log',
+  labelPlural: 'WhatsApp Logs',
+  description: 'Audit log of invoices and payment reminders sent via WhatsApp.',
+  icon: 'IconBrandWhatsapp',
+  labelIdentifierFieldMetadataUniversalIdentifier: F_WA_NAME,
+  fields: [
+    { universalIdentifier: F_WA_NAME, type: FieldType.TEXT, name: 'name', label: 'Summary', icon: 'IconAbc' },
+    { universalIdentifier: F_WA_PHONE, type: FieldType.TEXT, name: 'recipientPhone', label: 'Phone', icon: 'IconPhone' },
+    {
+      universalIdentifier: F_WA_MODE,
+      type: FieldType.SELECT,
+      name: 'mode',
+      label: 'Mode',
+      icon: 'IconSend',
+      defaultValue: `'${WA_MODE_CLICK_TO_CHAT}'`,
+      options: [
+        { id: OPT_50, value: WA_MODE_CLICK_TO_CHAT, label: 'Click-to-Chat', color: 'green', position: 0 },
+        { id: OPT_51, value: WA_MODE_CLOUD_API, label: 'Cloud API', color: 'blue', position: 1 },
+      ],
+    },
+    {
+      universalIdentifier: F_WA_STATUS,
+      type: FieldType.SELECT,
+      name: 'status',
+      label: 'Status',
+      icon: 'IconProgress',
+      defaultValue: `'${WA_STATUS_QUEUED}'`,
+      options: [
+        { id: OPT_52, value: WA_STATUS_QUEUED, label: 'Queued', color: 'gray', position: 0 },
+        { id: OPT_53, value: WA_STATUS_OPENED, label: 'Opened', color: 'cyan', position: 1 },
+        { id: OPT_54, value: WA_STATUS_SENT, label: 'Sent', color: 'green', position: 2 },
+        { id: OPT_55, value: WA_STATUS_FAILED, label: 'Failed', color: 'red', position: 3 },
+      ],
+    },
+    { universalIdentifier: F_WA_PREVIEW, type: FieldType.TEXT, name: 'messagePreview', label: 'Message Preview', icon: 'IconMessage' },
+    { universalIdentifier: F_WA_ERROR, type: FieldType.TEXT, name: 'errorMessage', label: 'Error', icon: 'IconAlertTriangle' },
+    { universalIdentifier: F_WA_SENT_AT, type: FieldType.DATE_TIME, name: 'sentAt', label: 'Sent At', icon: 'IconClock' },
+  ],
+});

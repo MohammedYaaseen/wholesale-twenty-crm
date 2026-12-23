@@ -1,0 +1,57 @@
+import { defineObject, FieldType } from 'twenty-sdk/define';
+
+import {
+  CREDIT_NOTE_STATUS_DRAFT,
+  CREDIT_NOTE_STATUS_POSTED,
+  F_CN_CESS,
+  F_CN_CGST,
+  F_CN_DATE,
+  F_CN_GRAND_TOTAL,
+  F_CN_IGST,
+  F_CN_IS_INTER_STATE,
+  F_CN_NUMBER,
+  F_CN_REASON,
+  F_CN_ROUND_OFF,
+  F_CN_SGST,
+  F_CN_STATUS,
+  F_CN_TAXABLE,
+  OBJ_CREDIT_NOTE,
+  OPT_26,
+  OPT_27,
+} from 'src/constants/universal-identifiers';
+
+export default defineObject({
+  universalIdentifier: OBJ_CREDIT_NOTE,
+  nameSingular: 'creditNote',
+  namePlural: 'creditNotes',
+  labelSingular: 'Credit Note',
+  labelPlural: 'Credit Notes',
+  description: 'GST credit note issued for sales returns or rate adjustments.',
+  icon: 'IconReceiptRefund',
+  labelIdentifierFieldMetadataUniversalIdentifier: F_CN_NUMBER,
+  fields: [
+    { universalIdentifier: F_CN_NUMBER, type: FieldType.TEXT, name: 'creditNoteNumber', label: 'Credit Note No.', icon: 'IconHash', isUnique: true },
+    { universalIdentifier: F_CN_REASON, type: FieldType.TEXT, name: 'reason', label: 'Reason', icon: 'IconNotes' },
+    {
+      universalIdentifier: F_CN_STATUS,
+      type: FieldType.SELECT,
+      name: 'status',
+      label: 'Status',
+      icon: 'IconProgress',
+      defaultValue: `'${CREDIT_NOTE_STATUS_DRAFT}'`,
+      options: [
+        { id: OPT_26, value: CREDIT_NOTE_STATUS_DRAFT, label: 'Draft', color: 'gray', position: 0 },
+        { id: OPT_27, value: CREDIT_NOTE_STATUS_POSTED, label: 'Posted', color: 'green', position: 1 },
+      ],
+    },
+    { universalIdentifier: F_CN_DATE, type: FieldType.DATE, name: 'issuedDate', label: 'Issued Date', icon: 'IconCalendar' },
+    { universalIdentifier: F_CN_IS_INTER_STATE, type: FieldType.BOOLEAN, name: 'isInterState', label: 'Inter-State', icon: 'IconArrowsLeftRight', defaultValue: false },
+    { universalIdentifier: F_CN_TAXABLE, type: FieldType.NUMBER, name: 'taxableTotal', label: 'Taxable Total', icon: 'IconCurrencyRupee', defaultValue: 0 },
+    { universalIdentifier: F_CN_CGST, type: FieldType.NUMBER, name: 'cgstTotal', label: 'CGST', icon: 'IconReceiptTax', defaultValue: 0 },
+    { universalIdentifier: F_CN_SGST, type: FieldType.NUMBER, name: 'sgstTotal', label: 'SGST', icon: 'IconReceiptTax', defaultValue: 0 },
+    { universalIdentifier: F_CN_IGST, type: FieldType.NUMBER, name: 'igstTotal', label: 'IGST', icon: 'IconReceiptTax', defaultValue: 0 },
+    { universalIdentifier: F_CN_CESS, type: FieldType.NUMBER, name: 'cessTotal', label: 'Cess', icon: 'IconReceiptTax', defaultValue: 0 },
+    { universalIdentifier: F_CN_ROUND_OFF, type: FieldType.NUMBER, name: 'roundOff', label: 'Round Off', icon: 'IconArrowsVertical', defaultValue: 0 },
+    { universalIdentifier: F_CN_GRAND_TOTAL, type: FieldType.NUMBER, name: 'grandTotal', label: 'Grand Total', icon: 'IconCurrencyRupee', defaultValue: 0 },
+  ],
+});
