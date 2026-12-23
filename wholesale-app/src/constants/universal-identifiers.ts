@@ -407,3 +407,7 @@ export const LF_INVOICE_PDF_ROUTE = 'aa1bc52f-ee65-4b16-bc61-bdd6f179d559';
 export const LF_GRN_PLAN_ROUTE = '1b54f6f1-b051-4a04-bb40-8408f70d9ea4';
 export const LF_GSTR1_EXPORT_ROUTE = 'e37d9781-573f-44f1-8ea1-2090ac46a9bc';
 export const FC_COUNTER_POS = 'f5d92123-1318-4f95-934c-8b57c4afd8f1';
+
+// Phase 4 logic functions
+export const LF_WHATSAPP_SEND_ROUTE = '04a240ff-f108-46f2-8fad-8bcf0b9174c6';
+export const LF_LICENSE_VERIFY_ROUTE = '4783f710-97e0-4330-8bd3-511a381b69b9';

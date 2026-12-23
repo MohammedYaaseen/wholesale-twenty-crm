@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>SimpleDeck Setup</title>
+    <style>
+      body { font-family: system-ui, -apple-system, sans-serif; background: #f6f8fa; color: #1f2328; margin: 0; display: grid; place-items: center; min-height: 100vh; }
+      .card { background: #fff; border: 1px solid #d0d7de; border-radius: 10px; padding: 28px; width: 420px; box-shadow: 0 4px 16px rgba(0,0,0,0.06); }
+      h1 { margin: 0 0 6px; font-size: 20px; }
+      p { margin: 0 0 18px; color: #57606a; font-size: 13px; }
+      label { display: block; font-size: 12px; font-weight: 600; margin: 12px 0 4px; }
+      input, select { width: 100%; box-sizing: border-box; padding: 8px 10px; border: 1px solid #d0d7de; border-radius: 6px; font-size: 13px; }
+      button { margin-top: 20px; width: 100%; padding: 10px; background: #0969da; color: #fff; border: 0; border-radius: 6px; font-size: 14px; font-weight: 600; cursor: pointer; }
+      .error { color: #cf222e; font-size: 12px; margin-top: 10px; }
+    </style>
+  </head>
+  <body>
+    <form class="card" id="setup-form">
+      <h1>SimpleDeck Counter Setup</h1>
+      <p>Connect this Windows PC to your shop's Main Server PC over LAN.</p>
+
+      <label for="role">PC Role</label>
+      <select id="role">
+        <option value="counter">Counter PC (connects over LAN)</option>
+        <option value="server">Main Server PC (runs local database)</option>
+      </select>
+
+      <label for="serverUrl">Main Server LAN URL</label>
+      <input id="serverUrl" placeholder="http://192.168.1.50:3000" value="http://127.0.0.1:3000" />
+
+      <label for="counterId">Counter ID</label>
+      <input id="counterId" placeholder="C1" value="C1" />
+
+      <label for="thermalPrinterName">Default 80mm Thermal Printer (optional)</label>
+      <input id="thermalPrinterName" placeholder="e.g. EPSON TM-T82" />
+
+      <label for="a4PrinterName">Default A4 Invoice Printer (optional)</label>
+      <input id="a4PrinterName" placeholder="e.g. HP LaserJet Pro" />
+
+      <button type="submit">Save &amp; Connect</button>
+      <div class="error" id="error"></div>
+    </form>
+
+    <script>
+      const roleEl = document.getElementById('role');
+      const serverEl = document.getElementById('serverUrl');
+      const counterEl = document.getElementById('counterId');
+      const thermalEl = document.getElementById('thermalPrinterName');
+      const a4El = document.getElementById('a4PrinterName');
+      const errEl = document.getElementById('error');
+
+      roleEl.addEventListener('change', () => {
+        if (roleEl.value === 'server') {
+          serverEl.value = 'http://127.0.0.1:3000';
+          serverEl.disabled = true;
+        } else {
+          serverEl.disabled = false;
+        }
+      });
+
+      (async () => {
+        const existing = await window.simpleDeckDesktop.getConfig();
+        if (existing) {
+          roleEl.value = existing.role;
+          serverEl.value = existing.serverUrl;
+          serverEl.disabled = existing.role === 'server';
+          counterEl.value = existing.counterId;
+          thermalEl.value = existing.thermalPrinterName || '';
+          a4El.value = existing.a4PrinterName || '';
+        }
+      })();
+
+      document.getElementById('setup-form').addEventListener('submit', async (event) => {
+        event.preventDefault();
+        errEl.textContent = '';
+        try {
+          await window.simpleDeckDesktop.saveConfig({
+            role: roleEl.value,
+            serverUrl: serverEl.value,
+            counterId: counterEl.value,
+            thermalPrinterName: thermalEl.value,
+            a4PrinterName: a4El.value,
+          });
+        } catch (error) {
+          errEl.textContent = error.message || 'Failed to save configuration.';
+        }
+      });
+    </script>
+  </body>
+</html>
