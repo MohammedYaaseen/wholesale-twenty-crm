@@ -10,7 +10,7 @@ type ValidationEnvelope = {
 
 const loadModulesFromDir = async (dirPath: string): Promise<Array<{ file: string; result: ValidationEnvelope }>> => {
   const entries = readdirSync(dirPath)
-    .filter((file) => file.endsWith('.ts') && !file.endsWith('.test.ts'))
+    .filter((file) => (file.endsWith('.ts') || file.endsWith('.tsx')) && !file.endsWith('.test.ts'))
     .sort();
   const loaded: Array<{ file: string; result: ValidationEnvelope }> = [];
 
@@ -22,7 +22,7 @@ const loadModulesFromDir = async (dirPath: string): Promise<Array<{ file: string
 };
 
 describe('SimpleDeck Twenty SDK metadata manifests', () => {
-  it('validates all application, role, object, field, view, and nav definitions with zero errors and unique UUIDs', async () => {
+  it('validates all application, role, object, field, view, nav, logic function, and front component definitions with zero errors and unique UUIDs', async () => {
     const root = join(process.cwd(), 'src');
     const seenIds = new Map<string, string>();
     const dirs = [
@@ -31,6 +31,8 @@ describe('SimpleDeck Twenty SDK metadata manifests', () => {
       'fields',
       'views',
       'navigation-menu-items',
+      'logic-functions',
+      'front-components',
     ];
 
     const appMod = await import(pathToFileURL(join(root, 'application-config.ts')).href);

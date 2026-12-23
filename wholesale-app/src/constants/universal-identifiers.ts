@@ -400,3 +400,10 @@ export const WA_STATUS_FAILED = 'FAILED';
 export const PARTY_TYPE_RETAILER = 'RETAILER';
 export const PARTY_TYPE_SUPPLIER = 'SUPPLIER';
 export const PARTY_TYPE_BOTH = 'BOTH';
+
+// Phase 2 & 3 logic functions and front components
+export const LF_POST_INVOICE_ROUTE = '00c8f635-633a-4745-9e58-9506b6e21af2';
+export const LF_INVOICE_PDF_ROUTE = 'aa1bc52f-ee65-4b16-bc61-bdd6f179d559';
+export const LF_GRN_PLAN_ROUTE = '1b54f6f1-b051-4a04-bb40-8408f70d9ea4';
+export const LF_GSTR1_EXPORT_ROUTE = 'e37d9781-573f-44f1-8ea1-2090ac46a9bc';
+export const FC_COUNTER_POS = 'f5d92123-1318-4f95-934c-8b57c4afd8f1';
