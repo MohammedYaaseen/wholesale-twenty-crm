@@ -1,18 +1,26 @@
-# SimpleDeck Windows Desktop Client
+# SimpleDeck — Standalone Windows Desktop App (`.exe`)
 
-Lightweight Electron wrapper for **Main Server PC** and **Counter PCs** across a wholesale shop LAN.
+Run **SimpleDeck Wholesale CRM** directly on Windows with **no Docker, no `.env`, and no PowerShell setup** — built-in database & LAN server for multiple billing counters!
 
-## Features
-- First-run setup wizard (choose `Server PC` vs `Counter PC`, Counter ID, LAN server URL, thermal & A4 printers)
-- Automatic `/healthz` check with auto-reconnecting offline screen
-- Silent PDF printing bridge (`window.simpleDeckDesktop.printPdfBase64`) for fast 80mm thermal receipts & A4 tax invoices
-- Opens `https://wa.me/...` WhatsApp links safely in the system browser / WhatsApp Desktop
+## Quick Start (Download & Double-Click `.exe`)
+1. Download **`SimpleDeck-Windows-EXE`** from the repository's **Actions → Build SimpleDeck Windows EXE** run (or build locally with `npm run dist:win`).
+2. Run **`SimpleDeck-Portable-0.1.0.exe`** (no install) or **`SimpleDeck-nsis-0.1.0.exe`** (creates Desktop & Start Menu shortcuts).
+3. On the **Main Server PC**: leave role as **Main Server PC** and click **Save & Launch SimpleDeck**.
+   - Data is saved safely inside `%APPDATA%\SimpleDeck\data\simpledeck-db.json` (with 1-click backups in **Shop Settings**).
+   - The Dashboard shows the exact **LAN URL** (e.g. `http://192.168.1.50:3000`) for Counter PCs.
+4. On **Counter PCs**: run the same `.exe`, select **Counter PC**, enter that LAN URL + Counter ID (`C2`, `C3`...), and click **Save & Launch SimpleDeck**.
 
-## Build Windows Installer (`.exe`)
+## Build Locally on Windows
 ```powershell
 cd windows-desktop
+npm test
 npm install
-npm run test:config
 npm run dist:win
 ```
-The NSIS installer outputs to `windows-desktop/dist/`.
+Outputs both installer and portable `.exe` files into `windows-desktop/dist/`.
+
+## Re-bundle Domain Engines (after editing `wholesale-app/src/domain/`)
+```bash
+cd wholesale-app
+npm run bundle:desktop
+```

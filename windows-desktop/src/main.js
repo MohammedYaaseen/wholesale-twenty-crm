@@ -4,10 +4,28 @@ const os = require('node:os');
 const path = require('node:path');
 
 const { loadConfig, saveConfig } = require('./config-store');
+const { createSimpleDeckServer } = require('./server');
 
 let mainWindow = null;
+let embeddedServer = null;
 
 const getConfigPath = () => path.join(app.getPath('userData'), 'simpledeck-config.json');
+const getDataDir = () => path.join(app.getPath('userData'), 'data');
+
+const ensureEmbeddedServer = async (port = 3000) => {
+  if (embeddedServer) return embeddedServer;
+  const instance = createSimpleDeckServer({ dataDir: getDataDir(), port, host: '0.0.0.0' });
+  await instance.start();
+  embeddedServer = instance;
+  return embeddedServer;
+};
+
+const stopEmbeddedServer = async () => {
+  if (!embeddedServer) return;
+  const current = embeddedServer;
+  embeddedServer = null;
+  await current.stop();
+};
 
 const isServerHealthy = async (serverUrl) => {
   const controller = new AbortController();
@@ -24,11 +42,24 @@ const isServerHealthy = async (serverUrl) => {
 
 const loadServerOrOffline = async () => {
   if (!mainWindow) return;
-  const config = loadConfig(getConfigPath());
+  let config = loadConfig(getConfigPath());
+
+  // First launch: default to standalone Main Server PC so double-clicking the .exe works immediately.
   if (!config) {
     await mainWindow.loadFile(path.join(__dirname, 'setup.html'));
     return;
   }
+
+  if (config.role === 'server') {
+    try {
+      await ensureEmbeddedServer(3000);
+    } catch {
+      // Port may already be running an existing SimpleDeck server instance.
+    }
+  } else {
+    await stopEmbeddedServer();
+  }
+
   const healthy = await isServerHealthy(config.serverUrl);
   if (healthy) {
     await mainWindow.loadURL(config.serverUrl);
@@ -66,7 +97,7 @@ const createWindow = async () => {
     {
       label: 'SimpleDeck',
       submenu: [
-        { label: 'Reconnect to Server', click: () => void loadServerOrOffline() },
+        { label: 'Reconnect / Reload', click: () => void loadServerOrOffline() },
         {
           label: 'Counter & Printer Setup',
           click: () => void mainWindow.loadFile(path.join(__dirname, 'setup.html')),
@@ -152,6 +183,10 @@ ipcMain.handle('simpledeck:print-pdf', async (_event, payload) => {
 });
 
 app.whenReady().then(() => void createWindow());
+
+app.on('before-quit', () => {
+  void stopEmbeddedServer();
+});
 
 app.on('window-all-closed', () => {
   if (process.platform !== 'darwin') {

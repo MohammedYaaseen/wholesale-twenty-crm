@@ -1,0 +1,768 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SimpleDeck — Wholesale CRM</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --line: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --success: #16a34a;
+      --warn: #d97706;
+      --danger: #dc2626;
+      --sidebar: #0f172a;
+      --sidebar-text: #cbd5e1;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); display: flex; min-height: 100vh; font-size: 13px; }
+    aside { width: 220px; background: var(--sidebar); color: var(--sidebar-text); display: flex; flex-direction: column; flex-shrink: 0; }
+    .brand { padding: 18px 16px; border-bottom: 1px solid #1e293b; }
+    .brand h1 { margin: 0; font-size: 18px; color: #fff; letter-spacing: -0.3px; }
+    .brand small { color: #94a3b8; font-size: 11px; }
+    nav { padding: 10px 8px; display: grid; gap: 4px; flex: 1; }
+    nav button { background: transparent; border: 0; color: var(--sidebar-text); text-align: left; padding: 10px 12px; border-radius: 7px; cursor: pointer; font-size: 13px; font-weight: 500; }
+    nav button:hover { background: #1e293b; color: #fff; }
+    nav button.active { background: var(--primary); color: #fff; }
+    .aside-footer { padding: 12px; border-top: 1px solid #1e293b; font-size: 11px; color: #94a3b8; }
+    main { flex: 1; overflow-y: auto; padding: 20px 24px; max-height: 100vh; }
+    .page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .page-header h2 { margin: 0; font-size: 20px; }
+    .grid { display: grid; gap: 14px; }
+    .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+    .stat-label { color: var(--muted); font-size: 12px; }
+    .stat-value { font-size: 22px; font-weight: 700; margin-top: 4px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td { padding: 8px 8px; border-bottom: 1px solid var(--line); text-align: left; }
+    th { font-size: 11.5px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.3px; background: #f8fafc; }
+    input, select, textarea { width: 100%; padding: 7px 9px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 12.5px; font-family: inherit; background: #fff; }
+    input:focus, select:focus { outline: 2px solid #bfdbfe; border-color: var(--primary); }
+    label { display: block; font-size: 11.5px; font-weight: 600; color: #334155; margin-bottom: 3px; }
+    .btn { display: inline-flex; align-items: center; gap: 5px; padding: 7px 12px; border-radius: 6px; border: 1px solid #cbd5e1; background: #fff; color: var(--text); font-size: 12.5px; font-weight: 600; cursor: pointer; }
+    .btn:hover { background: #f1f5f9; }
+    .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-success { background: var(--success); color: #fff; border-color: var(--success); }
+    .btn-danger { background: var(--danger); color: #fff; border-color: var(--danger); }
+    .btn-sm { padding: 4px 8px; font-size: 11.5px; }
+    .badge { display: inline-block; padding: 2px 7px; border-radius: 99px; font-size: 11px; font-weight: 600; }
+    .b-green { background: #dcfce7; color: #166534; }
+    .b-amber { background: #fef3c7; color: #92400e; }
+    .b-red { background: #fee2e2; color: #991b1b; }
+    .b-blue { background: #dbeafe; color: #1e40af; }
+    .b-gray { background: #f1f5f9; color: #475569; }
+    .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .hidden { display: none !important; }
+    .toast { position: fixed; right: 20px; bottom: 20px; background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 8px; font-size: 13px; box-shadow: 0 8px 24px rgba(0,0,0,0.2); z-index: 99; }
+    .toast.err { background: var(--danger); }
+    .toast.ok { background: var(--success); }
+    .pos-layout { display: grid; grid-template-columns: 1fr 310px; gap: 16px; }
+    .muted { color: var(--muted); }
+    .right { text-align: right; }
+    .pill { background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; padding: 6px 10px; border-radius: 8px; font-size: 12px; }
+    @media (max-width: 1100px) { .grid-4 { grid-template-columns: repeat(2, 1fr); } .pos-layout { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <aside>
+    <div class="brand">
+      <h1>SimpleDeck</h1>
+      <small id="shop-subtitle">Wholesale CRM &bull; LAN</small>
+    </div>
+    <nav id="nav">
+      <button data-tab="dashboard" class="active">Dashboard</button>
+      <button data-tab="pos">Counter POS</button>
+      <button data-tab="products">Products &amp; Pricing</button>
+      <button data-tab="batches">Stock Batches</button>
+      <button data-tab="pos-orders">Purchase Orders</button>
+      <button data-tab="parties">Retailers &amp; Ledger</button>
+      <button data-tab="invoices">Invoices &amp; GSTR-1</button>
+      <button data-tab="settings">Shop Settings</button>
+    </nav>
+    <div class="aside-footer">
+      <div>Counter: <strong id="active-counter-label">C1</strong></div>
+      <div id="lan-url-sidebar" style="margin-top:4px;word-break:break-all;"></div>
+    </div>
+  </aside>
+
+  <main>
+    <section id="tab-dashboard" class="tab"></section>
+    <section id="tab-pos" class="tab hidden"></section>
+    <section id="tab-products" class="tab hidden"></section>
+    <section id="tab-batches" class="tab hidden"></section>
+    <section id="tab-pos-orders" class="tab hidden"></section>
+    <section id="tab-parties" class="tab hidden"></section>
+    <section id="tab-invoices" class="tab hidden"></section>
+    <section id="tab-settings" class="tab hidden"></section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    let STATE = null;
+    let ACTIVE_TAB = 'dashboard';
+    let COUNTER_ID = 'C1';
+    let CART = [];
+    let HELD_BILLS = [];
+    let SELECTED_BUYER_ID = '';
+    let SELECTED_LEDGER_PARTY_ID = '';
+    let LAST_INVOICE = null;
+    let SCAN_BUF = '';
+    let SCAN_LAST = 0;
+
+    const rs = (n) => 'Rs. ' + Number(n || 0).toFixed(2);
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+
+    function toast(msg, kind = '') {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.className = 'toast ' + kind;
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.add('hidden'), 3200);
+    }
+
+    async function api(url, opts = {}) {
+      const res = await fetch(url, {
+        headers: { 'Content-Type': 'application/json' },
+        ...opts,
+        body: opts.body ? JSON.stringify(opts.body) : undefined,
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Request failed');
+      return data;
+    }
+
+    async function refresh() {
+      STATE = await api('/api/bootstrap');
+      document.getElementById('shop-subtitle').textContent = STATE.shop.tradeName || STATE.shop.legalName;
+      document.getElementById('active-counter-label').textContent = COUNTER_ID;
+      document.getElementById('lan-url-sidebar').textContent = STATE.lanUrls?.[0] ? 'LAN: ' + STATE.lanUrls[0] : 'Local only';
+      if (!SELECTED_BUYER_ID) {
+        const ret = STATE.parties.find((p) => p.partyType !== 'SUPPLIER');
+        if (ret) SELECTED_BUYER_ID = ret.id;
+      }
+      renderTab();
+    }
+
+    function switchTab(tab) {
+      ACTIVE_TAB = tab;
+      document.querySelectorAll('nav button').forEach((b) => b.classList.toggle('active', b.dataset.tab === tab));
+      document.querySelectorAll('.tab').forEach((s) => s.classList.toggle('hidden', s.id !== 'tab-' + tab));
+      renderTab();
+    }
+
+    document.querySelectorAll('nav button').forEach((btn) => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+
+    function renderTab() {
+      if (!STATE) return;
+      if (ACTIVE_TAB === 'dashboard') renderDashboard();
+      if (ACTIVE_TAB === 'pos') renderPos();
+      if (ACTIVE_TAB === 'products') renderProducts();
+      if (ACTIVE_TAB === 'batches') renderBatches();
+      if (ACTIVE_TAB === 'pos-orders') renderPurchaseOrders();
+      if (ACTIVE_TAB === 'parties') renderParties();
+      if (ACTIVE_TAB === 'invoices') renderInvoices();
+      if (ACTIVE_TAB === 'settings') renderSettings();
+    }
+
+    function getProductStock(productId) {
+      const today = new Date().toISOString().slice(0, 10);
+      return STATE.batches
+        .filter((b) => b.productId === productId && b.qtyAvailable > 0 && (!b.expiryDateIso || b.expiryDateIso >= today))
+        .reduce((s, b) => s + b.qtyAvailable, 0);
+    }
+
+    function renderDashboard() {
+      const el = document.getElementById('tab-dashboard');
+      const d = STATE.dayEnd;
+      el.innerHTML = `
+        <div class="page-header">
+          <h2>Dashboard</h2>
+          <div class="row">
+            <button class="btn" onclick="window.open('/api/backup','_blank')">Download Backup</button>
+            <button class="btn btn-primary" onclick="switchTab('pos')">+ New GST Bill</button>
+          </div>
+        </div>
+        <div class="grid grid-4" style="margin-bottom:14px;">
+          <div class="card"><div class="stat-label">Today's Sales (${d.invoiceCount} bills)</div><div class="stat-value">${rs(d.grossSales)}</div></div>
+          <div class="card"><div class="stat-label">Cash + UPI Collected</div><div class="stat-value" style="color:var(--success)">${rs(d.totalCash + d.totalUpi)}</div></div>
+          <div class="card"><div class="stat-label">Total Retailer Credit Due</div><div class="stat-value" style="color:var(--warn)">${rs(STATE.totalReceivables)}</div></div>
+          <div class="card"><div class="stat-label">Low Stock / Expiry Alerts</div><div class="stat-value" style="color:${(STATE.alerts.lowStock.length + STATE.alerts.expiry.length) > 0 ? 'var(--danger)' : 'var(--success)'}">${STATE.alerts.lowStock.length} / ${STATE.alerts.expiry.length}</div></div>
+        </div>
+        <div class="grid grid-2">
+          <div class="card">
+            <h3 style="margin:0 0 10px;font-size:14px;">Connect Counter PCs over Shop LAN</h3>
+            <p class="muted" style="margin:0 0 8px;">Run <strong>SimpleDeck.exe</strong> on any other Windows PC on the same Wi-Fi/LAN, select <em>Counter PC</em>, and enter:</p>
+            ${(STATE.lanUrls || []).map((u) => `<div class="pill" style="margin-bottom:6px;font-family:monospace;">${esc(u)}</div>`).join('') || '<div class="pill">http://127.0.0.1:3000</div>'}
+            <p class="muted" style="margin:10px 0 0;font-size:11.5px;">Data folder: <code>${esc(STATE.dataDir)}</code></p>
+          </div>
+          <div class="card">
+            <h3 style="margin:0 0 10px;font-size:14px;">Inventory Alerts</h3>
+            ${STATE.alerts.lowStock.length === 0 && STATE.alerts.expiry.length === 0 ? '<p class="muted">All products are well stocked and unexpired.</p>' : `
+              <table>
+                <thead><tr><th>Type</th><th>Item / Batch</th><th>Detail</th></tr></thead>
+                <tbody>
+                  ${STATE.alerts.lowStock.slice(0, 5).map((a) => `<tr><td><span class="badge b-amber">Low</span></td><td>${esc(a.productName)}</td><td>${a.availableUnexpiredQty} left (reorder ${a.reorderLevel})</td></tr>`).join('')}
+                  ${STATE.alerts.expiry.slice(0, 5).map((a) => `<tr><td><span class="badge ${a.kind === 'EXPIRED' ? 'b-red' : 'b-amber'}">${a.kind}</span></td><td>${esc(a.batchNumber)}</td><td>Exp ${esc(a.expiryDateIso)} (${a.qtyAvailable})</td></tr>`).join('')}
+                </tbody>
+              </table>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    function computeCartPreview() {
+      const buyer = STATE.parties.find((p) => p.id === SELECTED_BUYER_ID);
+      const isInter = buyer && buyer.stateCode && buyer.stateCode !== STATE.shop.stateCode;
+      let taxable = 0, cgst = 0, sgst = 0, igst = 0;
+      const rows = CART.map((item) => {
+        const p = STATE.products.find((x) => x.id === item.productId);
+        if (!p) return null;
+        const conv = (p.unitConversions || []).find((c) => c.unitCode === item.unitCode);
+        const mult = item.unitCode === p.baseUnit ? 1 : (conv?.multiplierToBase || 1);
+        const baseQty = item.qty * mult;
+        let ratePerBase = p.defaultWholesaleRate;
+        const rules = (p.priceRules || []).filter((r) => r.isActive && baseQty >= r.minQty && (!r.maxQty || baseQty <= r.maxQty));
+        const tierRule = rules.find((r) => r.tierCode && r.tierCode === buyer?.priceTierCode);
+        const genRule = rules.find((r) => !r.tierCode);
+        if (tierRule?.unitRate) ratePerBase = tierRule.unitRate;
+        else if (genRule?.unitRate) ratePerBase = genRule.unitRate;
+        const unitRate = ratePerBase * mult;
+        const gross = unitRate * item.qty;
+        const discPct = item.discountPercent ?? 0;
+        const discAmt = gross * discPct / 100;
+        const tv = gross - discAmt;
+        const tax = tv * (p.gstRatePercent || 0) / 100;
+        taxable += tv;
+        if (isInter) igst += tax; else { cgst += tax / 2; sgst += tax / 2; }
+        return { ...item, product: p, baseQty, unitRate, tv, lineTotal: tv + tax };
+      }).filter(Boolean);
+      const sub = taxable + cgst + sgst + igst;
+      const grandTotal = Math.round(sub);
+      const roundOff = grandTotal - sub;
+      return { buyer, isInter, rows, taxable, cgst, sgst, igst, roundOff, grandTotal };
+    }
+
+    function addBarcodeOrProduct(query) {
+      const q = (query || '').trim().toUpperCase();
+      if (!q) return;
+      const product = STATE.products.find((p) => p.barcode === q || p.sku === q || p.id === query || p.name.toUpperCase() === q);
+      if (!product) { toast('No product matched: ' + query, 'err'); return; }
+      const existing = CART.find((c) => c.productId === product.id && c.unitCode === product.baseUnit);
+      if (existing) existing.qty += 1;
+      else CART.push({ productId: product.id, unitCode: product.baseUnit, qty: 1, discountPercent: 0 });
+      toast('Added ' + product.name, 'ok');
+      renderPos();
+    }
+
+    function renderPos() {
+      const el = document.getElementById('tab-pos');
+      const retailers = STATE.parties.filter((p) => p.partyType !== 'SUPPLIER');
+      const prev = computeCartPreview();
+      const buyer = prev.buyer;
+      el.innerHTML = `
+        <div class="page-header">
+          <h2>Counter POS &mdash; GST Billing</h2>
+          <div class="row">
+            <button class="btn" onclick="holdCurrentBill()">Hold Bill (${HELD_BILLS.length})</button>
+            ${HELD_BILLS.map((h, i) => `<button class="btn btn-sm" onclick="resumeBill(${i})">Resume: ${esc(h.label)}</button>`).join('')}
+          </div>
+        </div>
+        <div class="pos-layout">
+          <div class="card">
+            <div class="grid grid-2" style="margin-bottom:10px;">
+              <div>
+                <label>Retailer / Buyer</label>
+                <select onchange="SELECTED_BUYER_ID=this.value;renderPos();">
+                  ${retailers.map((r) => `<option value="${r.id}" ${r.id === SELECTED_BUYER_ID ? 'selected' : ''}>${esc(r.name)} (${esc(r.priceTierCode)} &bull; Bal ${rs(r.currentBalance)})</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label>Scan Barcode / Search SKU</label>
+                <form onsubmit="event.preventDefault();addBarcodeOrProduct(this.q.value);this.q.value='';" class="row" style="flex-wrap:nowrap;">
+                  <input name="q" list="prod-list" placeholder="Scan barcode or pick product..." autofocus />
+                  <button class="btn btn-primary" type="submit">Add</button>
+                </form>
+                <datalist id="prod-list">
+                  ${STATE.products.map((p) => `<option value="${esc(p.barcode)}">${esc(p.name)} (${esc(p.sku)}) - Stock ${getProductStock(p.id)}</option>`).join('')}
+                </datalist>
+              </div>
+            </div>
+            ${buyer ? `<div class="pill" style="margin-bottom:10px;">Tier: <strong>${esc(buyer.priceTierCode)}</strong> &bull; Balance: <strong>${rs(buyer.currentBalance)}</strong> / Limit: <strong>${rs(buyer.creditLimit)}</strong> &bull; Supply: <strong>${prev.isInter ? 'Inter-State (IGST)' : 'Intra-State (CGST+SGST)'}</strong></div>` : ''}
+            <table>
+              <thead><tr><th>Item</th><th>Unit</th><th>Qty</th><th>Rate</th><th>Disc%</th><th>GST</th><th>Total</th><th></th></tr></thead>
+              <tbody>
+                ${prev.rows.length === 0 ? '<tr><td colspan="8" class="muted" style="text-align:center;padding:24px;">Scan a barcode or search a product to start billing</td></tr>' : prev.rows.map((r, i) => `
+                  <tr>
+                    <td><strong>${esc(r.product.name)}</strong><br><span class="muted" style="font-size:11px;">HSN ${esc(r.product.hsnCode)} &bull; Avail ${getProductStock(r.product.id)} ${esc(r.product.baseUnit)}</span></td>
+                    <td>
+                      <select style="width:74px;" onchange="CART[${i}].unitCode=this.value;renderPos();">
+                        <option value="${esc(r.product.baseUnit)}" ${r.unitCode === r.product.baseUnit ? 'selected' : ''}>${esc(r.product.baseUnit)}</option>
+                        ${(r.product.unitConversions || []).map((c) => `<option value="${esc(c.unitCode)}" ${r.unitCode === c.unitCode ? 'selected' : ''}>${esc(c.unitCode)}</option>`).join('')}
+                      </select>
+                    </td>
+                    <td><input type="number" min="1" style="width:62px;" value="${r.qty}" onchange="CART[${i}].qty=Math.max(1,Number(this.value)||1);renderPos();" /></td>
+                    <td>${r.unitRate.toFixed(2)}</td>
+                    <td><input type="number" min="0" max="100" style="width:56px;" value="${r.discountPercent}" onchange="CART[${i}].discountPercent=Number(this.value)||0;renderPos();" /></td>
+                    <td>${r.product.gstRatePercent}%</td>
+                    <td><strong>${r.lineTotal.toFixed(2)}</strong></td>
+                    <td><button class="btn btn-sm" onclick="CART.splice(${i},1);renderPos();">&times;</button></td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+          <div class="card">
+            <h3 style="margin:0 0 10px;">Bill Summary</h3>
+            <div style="display:grid;gap:6px;margin-bottom:12px;">
+              <div class="row" style="justify-content:space-between;"><span class="muted">Taxable</span><strong>${rs(prev.taxable)}</strong></div>
+              ${prev.isInter
+                ? `<div class="row" style="justify-content:space-between;"><span class="muted">IGST</span><span>${rs(prev.igst)}</span></div>`
+                : `<div class="row" style="justify-content:space-between;"><span class="muted">CGST</span><span>${rs(prev.cgst)}</span></div>
+                   <div class="row" style="justify-content:space-between;"><span class="muted">SGST</span><span>${rs(prev.sgst)}</span></div>`}
+              <div class="row" style="justify-content:space-between;"><span class="muted">Round Off</span><span>${rs(prev.roundOff)}</span></div>
+              <hr style="border:0;border-top:1px solid var(--line);width:100%;margin:4px 0;">
+              <div class="row" style="justify-content:space-between;font-size:18px;"><strong>TOTAL</strong><strong>${rs(prev.grandTotal)}</strong></div>
+            </div>
+            <div style="display:grid;gap:8px;margin-bottom:12px;">
+              <div><label>Cash Paid (INR)</label><input id="pos-cash" type="number" min="0" value="0" /></div>
+              <div><label>UPI Paid (INR)</label><input id="pos-upi" type="number" min="0" value="0" /></div>
+              <label style="display:flex;gap:6px;align-items:center;font-weight:500;"><input id="pos-override" type="checkbox" style="width:auto;" /> Manager credit override</label>
+            </div>
+            <button class="btn btn-primary" style="width:100%;justify-content:center;padding:10px;" onclick="postCounterInvoice()">Post GST Invoice</button>
+            ${LAST_INVOICE ? `
+              <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line);display:grid;gap:6px;">
+                <div class="badge b-green">Posted: ${esc(LAST_INVOICE.invoice.invoiceNumber)}</div>
+                <div class="row">
+                  <button class="btn btn-sm" onclick="printOrOpenPdf('${LAST_INVOICE.invoice.id}','A4')">A4 PDF</button>
+                  <button class="btn btn-sm" onclick="printOrOpenPdf('${LAST_INVOICE.invoice.id}','THERMAL_80MM')">80mm Slip</button>
+                  ${LAST_INVOICE.whatsappUrl ? `<button class="btn btn-sm btn-success" onclick="openWhatsApp('${esc(LAST_INVOICE.whatsappUrl)}')">WhatsApp</button>` : ''}
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function holdCurrentBill() {
+      if (CART.length === 0) return;
+      const buyer = STATE.parties.find((p) => p.id === SELECTED_BUYER_ID);
+      HELD_BILLS.push({ label: (buyer?.name || 'Bill') + ' (' + CART.length + ')', buyerId: SELECTED_BUYER_ID, cart: [...CART] });
+      CART = [];
+      toast('Bill held');
+      renderPos();
+    }
+
+    function resumeBill(idx) {
+      const h = HELD_BILLS.splice(idx, 1)[0];
+      if (!h) return;
+      SELECTED_BUYER_ID = h.buyerId;
+      CART = h.cart;
+      renderPos();
+    }
+
+    async function postCounterInvoice() {
+      try {
+        const cash = Number(document.getElementById('pos-cash').value || 0);
+        const upi = Number(document.getElementById('pos-upi').value || 0);
+        const override = document.getElementById('pos-override').checked;
+        const payments = [];
+        if (cash > 0) payments.push({ mode: 'CASH', amount: cash });
+        if (upi > 0) payments.push({ mode: 'UPI', amount: upi });
+        const result = await api('/api/invoices/post', {
+          method: 'POST',
+          body: { counterId: COUNTER_ID, buyerId: SELECTED_BUYER_ID, lines: CART, payments, managerOverrideApproved: override },
+        });
+        LAST_INVOICE = result;
+        CART = [];
+        toast('Posted invoice ' + result.invoice.invoiceNumber, 'ok');
+        await refresh();
+      } catch (e) { toast(e.message, 'err'); }
+    }
+
+    async function printOrOpenPdf(invoiceId, format) {
+      const url = `/api/invoices/${invoiceId}/pdf?format=${format}`;
+      if (window.simpleDeckDesktop?.printPdfBase64) {
+        const data = await api(url + '&base64=1');
+        const res = await window.simpleDeckDesktop.printPdfBase64({
+          pdfBase64: data.pdfBase64,
+          printerType: format === 'THERMAL_80MM' ? 'thermal' : 'a4',
+        });
+        if (!res.ok) window.open(url, '_blank');
+        else toast('Sent to printer!', 'ok');
+      } else {
+        window.open(url, '_blank');
+      }
+    }
+
+    function openWhatsApp(url) {
+      if (window.simpleDeckDesktop?.openExternalUrl) window.simpleDeckDesktop.openExternalUrl(url);
+      else window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    function renderProducts() {
+      const el = document.getElementById('tab-products');
+      el.innerHTML = `
+        <div class="page-header"><h2>Products &amp; Bulk/Tier Pricing</h2></div>
+        <div class="card" style="margin-bottom:14px;">
+          <h3 style="margin:0 0 10px;font-size:14px;">Add Product</h3>
+          <form onsubmit="saveProduct(event)" class="grid grid-4">
+            <div><label>Name *</label><input name="name" required /></div>
+            <div><label>SKU</label><input name="sku" placeholder="AUTO" /></div>
+            <div><label>Barcode (blank = auto EAN-13)</label><input name="barcode" /></div>
+            <div><label>HSN Code</label><input name="hsnCode" placeholder="1006" /></div>
+            <div><label>GST %</label><select name="gstRatePercent"><option>0</option><option>5</option><option>12</option><option selected>18</option><option>28</option></select></div>
+            <div><label>MRP (INR)</label><input name="mrp" type="number" step="0.01" value="0" /></div>
+            <div><label>Wholesale Rate (INR)</label><input name="defaultWholesaleRate" type="number" step="0.01" value="0" /></div>
+            <div><label>Base Unit</label><input name="baseUnit" value="PCS" /></div>
+            <div><label>Pack Unit (opt, e.g. BOX)</label><input name="packUnit" /></div>
+            <div><label>Units per Pack</label><input name="packMult" type="number" value="12" /></div>
+            <div><label>Opening Stock Qty</label><input name="openingQty" type="number" value="0" /></div>
+            <div style="display:flex;align-items:flex-end;"><button class="btn btn-primary" type="submit" style="width:100%;justify-content:center;">Save Product</button></div>
+          </form>
+        </div>
+        <div class="card">
+          <table>
+            <thead><tr><th>Name</th><th>SKU / Barcode</th><th>HSN</th><th>GST%</th><th>MRP</th><th>Wholesale</th><th>Stock</th><th>Actions</th></tr></thead>
+            <tbody>
+              ${STATE.products.map((p) => `
+                <tr>
+                  <td><strong>${esc(p.name)}</strong>${(p.unitConversions || []).length ? `<br><span class="muted" style="font-size:11px;">${p.unitConversions.map((c) => `1 ${c.unitCode} = ${c.multiplierToBase} ${p.baseUnit}`).join(', ')}</span>` : ''}</td>
+                  <td>${esc(p.sku)}<br><span class="muted" style="font-size:11px;">${esc(p.barcode)}</span></td>
+                  <td>${esc(p.hsnCode)}</td>
+                  <td>${p.gstRatePercent}%</td>
+                  <td>${rs(p.mrp)}</td>
+                  <td>${rs(p.defaultWholesaleRate)}</td>
+                  <td><strong>${getProductStock(p.id)}</strong> ${esc(p.baseUnit)}</td>
+                  <td><button class="btn btn-sm" onclick="window.open('/api/products/${p.id}/label-zpl','_blank')">ZPL Label</button></td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    async function saveProduct(event) {
+      event.preventDefault();
+      const f = new FormData(event.target);
+      const unitConversions = f.get('packUnit') ? [{ unitCode: String(f.get('packUnit')).toUpperCase(), multiplierToBase: Number(f.get('packMult') || 1) }] : [];
+      try {
+        await api('/api/products', {
+          method: 'POST',
+          body: {
+            name: f.get('name'), sku: f.get('sku'), barcode: f.get('barcode'), hsnCode: f.get('hsnCode'),
+            gstRatePercent: Number(f.get('gstRatePercent')), mrp: Number(f.get('mrp')),
+            defaultWholesaleRate: Number(f.get('defaultWholesaleRate')), baseUnit: f.get('baseUnit'),
+            openingQty: Number(f.get('openingQty')), unitConversions,
+          },
+        });
+        toast('Product saved', 'ok');
+        await refresh();
+      } catch (e) { toast(e.message, 'err'); }
+    }
+
+    function renderBatches() {
+      const el = document.getElementById('tab-batches');
+      el.innerHTML = `
+        <div class="page-header"><h2>Stock Batches &amp; Adjustments</h2></div>
+        <div class="card" style="margin-bottom:14px;">
+          <h3 style="margin:0 0 10px;font-size:14px;">Add Stock Batch</h3>
+          <form onsubmit="addBatch(event)" class="grid grid-4">
+            <div><label>Product</label><select name="productId">${STATE.products.map((p) => `<option value="${p.id}">${esc(p.name)}</option>`).join('')}</select></div>
+            <div><label>Batch No.</label><input name="batchNumber" required placeholder="B-2612" /></div>
+            <div><label>Qty</label><input name="qtyAvailable" type="number" min="1" required value="50" /></div>
+            <div><label>Purchase Rate</label><input name="purchaseRate" type="number" step="0.01" value="0" /></div>
+            <div><label>Expiry Date</label><input name="expiryDateIso" type="date" /></div>
+            <div><label>Rack / Bin</label><input name="rackLocation" placeholder="A-1" /></div>
+            <div style="display:flex;align-items:flex-end;"><button class="btn btn-primary" type="submit">Add Batch</button></div>
+          </form>
+        </div>
+        <div class="card">
+          <table>
+            <thead><tr><th>Product</th><th>Batch</th><th>Expiry</th><th>Cost</th><th>Qty Available</th><th>Rack</th><th>Adjust</th></tr></thead>
+            <tbody>
+              ${STATE.batches.map((b) => {
+                const p = STATE.products.find((x) => x.id === b.productId);
+                return `<tr>
+                  <td>${esc(p?.name || b.productId)}</td>
+                  <td><strong>${esc(b.batchNumber)}</strong></td>
+                  <td>${esc(b.expiryDateIso || '-')}</td>
+                  <td>${rs(b.landingCost)}</td>
+                  <td><strong>${b.qtyAvailable}</strong></td>
+                  <td>${esc(b.rackLocation || '-')}</td>
+                  <td class="row">
+                    <button class="btn btn-sm" onclick="adjustBatch('${b.id}',-1)">-1</button>
+                    <button class="btn btn-sm" onclick="adjustBatch('${b.id}',10)">+10</button>
+                  </td>
+                </tr>`;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    async function addBatch(event) {
+      event.preventDefault();
+      const f = Object.fromEntries(new FormData(event.target).entries());
+      try { await api('/api/batches', { method: 'POST', body: f }); toast('Batch added', 'ok'); await refresh(); }
+      catch (e) { toast(e.message, 'err'); }
+    }
+
+    async function adjustBatch(batchId, qtyDelta) {
+      try { await api('/api/batches/adjust', { method: 'POST', body: { batchId, qtyDelta } }); toast('Stock updated', 'ok'); await refresh(); }
+      catch (e) { toast(e.message, 'err'); }
+    }
+
+    function renderPurchaseOrders() {
+      const el = document.getElementById('tab-pos-orders');
+      const suppliers = STATE.parties.filter((p) => p.partyType !== 'RETAILER');
+      el.innerHTML = `
+        <div class="page-header"><h2>Purchase Orders &amp; GRN</h2></div>
+        <div class="card" style="margin-bottom:14px;">
+          <h3 style="margin:0 0 10px;font-size:14px;">Create Purchase Order</h3>
+          <form onsubmit="createPo(event)" class="grid grid-4">
+            <div><label>Supplier</label><select name="supplierId">${suppliers.map((s) => `<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select></div>
+            <div><label>Product</label><select name="productId">${STATE.products.map((p) => `<option value="${p.id}">${esc(p.name)}</option>`).join('')}</select></div>
+            <div><label>Ordered Qty</label><input name="orderedQty" type="number" min="1" value="20" required /></div>
+            <div><label>Expected Date</label><input name="expectedDate" type="date" /></div>
+            <div><label>Unit Rate (blank = default)</label><input name="unitRate" type="number" step="0.01" /></div>
+            <div style="display:flex;align-items:flex-end;"><button class="btn btn-primary" type="submit">Issue PO</button></div>
+          </form>
+        </div>
+        <div class="card">
+          <table>
+            <thead><tr><th>PO No.</th><th>Supplier</th><th>Status</th><th>Items</th><th>Total</th><th>Actions</th></tr></thead>
+            <tbody>
+              ${STATE.purchaseOrders.map((po) => `
+                <tr>
+                  <td><strong>${esc(po.poNumber)}</strong><br><span class="muted" style="font-size:11px;">${esc(po.orderDate)}</span></td>
+                  <td>${esc(po.supplierName)}</td>
+                  <td><span class="badge ${po.status === 'RECEIVED' ? 'b-green' : po.status === 'PARTIAL' ? 'b-amber' : 'b-blue'}">${esc(po.status)}</span></td>
+                  <td>${po.lines.map((l) => `${esc(l.productName)}: ${l.receivedQty}/${l.orderedQty}`).join('<br>')}</td>
+                  <td><strong>${rs(po.gstTotals.grandTotal)}</strong></td>
+                  <td class="row">
+                    <button class="btn btn-sm" onclick="window.open('/api/purchase-orders/${po.id}/pdf','_blank')">PO PDF</button>
+                    ${po.status !== 'RECEIVED' ? `<button class="btn btn-sm btn-success" onclick="receiveFullGrn('${po.id}')">Receive GRN</button>` : ''}
+                  </td>
+                </tr>
+              `).join('') || '<tr><td colspan="6" class="muted">No purchase orders yet.</td></tr>'}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    async function createPo(event) {
+      event.preventDefault();
+      const f = new FormData(event.target);
+      try {
+        await api('/api/purchase-orders', {
+          method: 'POST',
+          body: {
+            supplierId: f.get('supplierId'), expectedDate: f.get('expectedDate') || undefined,
+            lines: [{ productId: f.get('productId'), orderedQty: Number(f.get('orderedQty')), unitRate: f.get('unitRate') ? Number(f.get('unitRate')) : undefined }],
+          },
+        });
+        toast('Purchase Order issued', 'ok');
+        await refresh();
+      } catch (e) { toast(e.message, 'err'); }
+    }
+
+    async function receiveFullGrn(poId) {
+      const po = STATE.purchaseOrders.find((p) => p.id === poId);
+      if (!po) return;
+      const batchNo = prompt('Enter Batch Number for received stock:', 'GRN-' + new Date().toISOString().slice(2, 10).replace(/-/g, ''));
+      if (!batchNo) return;
+      const items = po.lines.filter((l) => l.orderedQty > l.receivedQty).map((l) => ({
+        poLineId: l.id, batchNumber: batchNo, receivedQty: l.orderedQty - l.receivedQty,
+      }));
+      try {
+        await api(`/api/purchase-orders/${poId}/grn`, { method: 'POST', body: { items } });
+        toast('GRN received into stock batches!', 'ok');
+        await refresh();
+      } catch (e) { toast(e.message, 'err'); }
+    }
+
+    async function renderParties() {
+      const el = document.getElementById('tab-parties');
+      let ledgerHtml = '';
+      if (SELECTED_LEDGER_PARTY_ID) {
+        const ledger = await api(`/api/parties/${SELECTED_LEDGER_PARTY_ID}/ledger`);
+        ledgerHtml = `
+          <div class="card" style="margin-top:14px;">
+            <div class="row" style="justify-content:space-between;margin-bottom:10px;">
+              <h3 style="margin:0;">Ledger (Khata): ${esc(ledger.party.name)} &mdash; Balance ${rs(ledger.party.currentBalance)}</h3>
+              <button class="btn btn-sm" onclick="window.open('/api/parties/${ledger.party.id}/ledger-pdf','_blank')">Statement PDF</button>
+            </div>
+            <div class="pill" style="margin-bottom:10px;">
+              Aging &mdash; Current: <strong>${rs(ledger.aging.current)}</strong> | 1-30d: <strong>${rs(ledger.aging.days1To30)}</strong> | 31-60d: <strong>${rs(ledger.aging.days31To60)}</strong> | 61-90d: <strong>${rs(ledger.aging.days61To90)}</strong> | 90+d: <strong>${rs(ledger.aging.days90Plus)}</strong>
+            </div>
+            <form onsubmit="recordPayment(event,'${ledger.party.id}')" class="row" style="margin-bottom:10px;">
+              <select name="mode" style="width:120px;"><option>CASH</option><option>UPI</option><option>NEFT</option><option>CHEQUE</option><option>CARD</option></select>
+              <input name="amount" type="number" step="0.01" min="1" placeholder="Amount" style="width:130px;" required />
+              <input name="referenceUtr" placeholder="UTR / Cheque No." style="width:180px;" />
+              <button class="btn btn-success" type="submit">Record Payment</button>
+            </form>
+            <table>
+              <thead><tr><th>Date</th><th>Particulars</th><th>Ref</th><th>Debit</th><th>Credit</th><th>Balance</th></tr></thead>
+              <tbody>
+                ${ledger.entries.map((e) => `<tr><td>${esc(e.entryDateIso)}</td><td>${esc(e.particulars)}</td><td>${esc(e.refNo)}</td><td>${e.debitAmount ? rs(e.debitAmount) : '-'}</td><td>${e.creditAmount ? rs(e.creditAmount) : '-'}</td><td><strong>${rs(e.runningBalance)}</strong></td></tr>`).join('') || '<tr><td colspan="6" class="muted">No ledger entries yet.</td></tr>'}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+      el.innerHTML = `
+        <div class="page-header"><h2>Retailers, Suppliers &amp; Credit Ledger</h2></div>
+        <div class="card" style="margin-bottom:14px;">
+          <form onsubmit="saveParty(event)" class="grid grid-4">
+            <div><label>Name *</label><input name="name" required /></div>
+            <div><label>Type</label><select name="partyType"><option>RETAILER</option><option>SUPPLIER</option><option>BOTH</option></select></div>
+            <div><label>GSTIN</label><input name="gstin" placeholder="Optional 15-char" /></div>
+            <div><label>Phone / WhatsApp</label><input name="phone" /></div>
+            <div><label>Tier</label><select name="priceTierCode"><option>WALKIN</option><option>SILVER</option><option>GOLD</option></select></div>
+            <div><label>Credit Limit (INR)</label><input name="creditLimit" type="number" value="50000" /></div>
+            <div><label>Credit Days</label><input name="creditDays" type="number" value="30" /></div>
+            <div style="display:flex;align-items:flex-end;"><button class="btn btn-primary" type="submit" style="width:100%;justify-content:center;">Add Party</button></div>
+          </form>
+        </div>
+        <div class="card">
+          <table>
+            <thead><tr><th>Name</th><th>Type</th><th>Tier</th><th>Phone</th><th>Credit Limit</th><th>Balance</th><th>Ledger</th></tr></thead>
+            <tbody>
+              ${STATE.parties.map((p) => `<tr><td><strong>${esc(p.name)}</strong><br><span class="muted" style="font-size:11px;">${esc(p.gstin || 'Unregistered')}</span></td><td><span class="badge b-blue">${esc(p.partyType)}</span></td><td>${esc(p.priceTierCode)}</td><td>${esc(p.phone)}</td><td>${rs(p.creditLimit)}</td><td><strong>${rs(p.currentBalance)}</strong></td><td><button class="btn btn-sm" onclick="SELECTED_LEDGER_PARTY_ID='${p.id}';renderParties();">Open Khata</button></td></tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+        ${ledgerHtml}
+      `;
+    }
+
+    async function saveParty(event) {
+      event.preventDefault();
+      const f = Object.fromEntries(new FormData(event.target).entries());
+      try { await api('/api/parties', { method: 'POST', body: f }); toast('Party saved', 'ok'); await refresh(); }
+      catch (e) { toast(e.message, 'err'); }
+    }
+
+    async function recordPayment(event, partyId) {
+      event.preventDefault();
+      const f = Object.fromEntries(new FormData(event.target).entries());
+      try {
+        await api('/api/payments', { method: 'POST', body: { partyId, mode: f.mode, amount: Number(f.amount), referenceUtr: f.referenceUtr, counterId: COUNTER_ID } });
+        toast('Payment recorded & allocated!', 'ok');
+        await refresh();
+      } catch (e) { toast(e.message, 'err'); }
+    }
+
+    function renderInvoices() {
+      const el = document.getElementById('tab-invoices');
+      el.innerHTML = `
+        <div class="page-header">
+          <h2>Invoices &amp; GSTR-1 Exports</h2>
+          <div class="row">
+            <button class="btn" onclick="window.open('/api/reports/gstr1?type=b2b','_blank')">GSTR-1 B2B CSV</button>
+            <button class="btn" onclick="window.open('/api/reports/gstr1?type=b2cs','_blank')">GSTR-1 B2CS CSV</button>
+            <button class="btn" onclick="window.open('/api/reports/gstr1?type=hsn','_blank')">HSN Summary CSV</button>
+            <button class="btn" onclick="window.open('/api/reports/gstr1?type=cdnr','_blank')">CDNR CSV</button>
+          </div>
+        </div>
+        <div class="card">
+          <table>
+            <thead><tr><th>Invoice</th><th>Date</th><th>Buyer</th><th>Total</th><th>Balance</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody>
+              ${STATE.invoices.map((inv) => `<tr>
+                <td><strong>${esc(inv.invoiceNumber)}</strong></td>
+                <td>${esc(inv.invoiceDate)}</td>
+                <td>${esc(inv.buyerName)}</td>
+                <td><strong>${rs(inv.gstTotals.grandTotal)}</strong></td>
+                <td>${rs(inv.balanceDue)}</td>
+                <td><span class="badge ${inv.paymentStatus === 'PAID' ? 'b-green' : inv.paymentStatus === 'PARTIAL' ? 'b-amber' : 'b-red'}">${esc(inv.paymentStatus)}</span></td>
+                <td class="row">
+                  <button class="btn btn-sm" onclick="printOrOpenPdf('${inv.id}','A4')">A4</button>
+                  <button class="btn btn-sm" onclick="printOrOpenPdf('${inv.id}','THERMAL_80MM')">80mm</button>
+                  ${inv.whatsappUrl ? `<button class="btn btn-sm btn-success" onclick="openWhatsApp('${esc(inv.whatsappUrl)}')">WA</button>` : ''}
+                </td>
+              </tr>`).join('') || '<tr><td colspan="7" class="muted">No invoices posted yet.</td></tr>'}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function renderSettings() {
+      const el = document.getElementById('tab-settings');
+      const s = STATE.shop;
+      el.innerHTML = `
+        <div class="page-header"><h2>Shop Settings &amp; Backups</h2></div>
+        <div class="card" style="margin-bottom:14px;">
+          <form onsubmit="saveShop(event)" class="grid grid-3">
+            <div><label>Legal Name</label><input name="legalName" value="${esc(s.legalName)}" /></div>
+            <div><label>Trade Name</label><input name="tradeName" value="${esc(s.tradeName)}" /></div>
+            <div><label>GSTIN (15-char)</label><input name="gstin" value="${esc(s.gstin)}" placeholder="33ABCDE1234F1Z5" /></div>
+            <div><label>State Code (2-digit)</label><input name="stateCode" value="${esc(s.stateCode)}" /></div>
+            <div><label>Phone</label><input name="phone" value="${esc(s.phone)}" /></div>
+            <div><label>UPI VPA</label><input name="upiVpa" value="${esc(s.upiVpa)}" placeholder="shop@upi" /></div>
+            <div><label>Address</label><input name="address" value="${esc(s.address)}" /></div>
+            <div><label>Bank Details</label><input name="bankDetails" value="${esc(s.bankDetails)}" /></div>
+            <div><label>Invoice Prefix</label><input name="invoicePrefix" value="${esc(STATE.invoiceSeries.TAX_INVOICE.prefix)}" /></div>
+            <div><label>Batch Allocation</label><select name="batchStrategy"><option value="FEFO" ${s.batchStrategy === 'FEFO' ? 'selected' : ''}>FEFO (Expiry First)</option><option value="FIFO" ${s.batchStrategy === 'FIFO' ? 'selected' : ''}>FIFO (Oldest First)</option></select></div>
+            <div><label>This PC Counter ID</label><input value="${esc(COUNTER_ID)}" onchange="COUNTER_ID=this.value.toUpperCase()||'C1';document.getElementById('active-counter-label').textContent=COUNTER_ID;" /></div>
+            <div style="display:flex;align-items:flex-end;"><button class="btn btn-primary" type="submit">Save Shop Settings</button></div>
+          </form>
+        </div>
+        <div class="card row" style="justify-content:space-between;">
+          <div><strong>Database Backup</strong><br><span class="muted">Save your full shop database JSON to a USB drive or cloud folder anytime.</span></div>
+          <div class="row">
+            <button class="btn btn-primary" onclick="window.open('/api/backup','_blank')">Download Backup</button>
+            ${window.simpleDeckDesktop?.openSetup ? `<button class="btn" onclick="window.simpleDeckDesktop.openSetup()">Counter &amp; Printer Setup</button>` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    async function saveShop(event) {
+      event.preventDefault();
+      const f = Object.fromEntries(new FormData(event.target).entries());
+      try { await api('/api/shop', { method: 'POST', body: f }); toast('Shop settings saved', 'ok'); await refresh(); }
+      catch (e) { toast(e.message, 'err'); }
+    }
+
+    // Global USB HID barcode scanner detection on the Counter POS tab
+    window.addEventListener('keydown', (e) => {
+      if (ACTIVE_TAB !== 'pos') return;
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
+      const now = Date.now();
+      if (e.key === 'Enter' && SCAN_BUF.length >= 4 && now - SCAN_LAST < 120) {
+        addBarcodeOrProduct(SCAN_BUF);
+        SCAN_BUF = '';
+        return;
+      }
+      if (e.key.length === 1) {
+        SCAN_BUF = (now - SCAN_LAST < 60) ? SCAN_BUF + e.key : e.key;
+        SCAN_LAST = now;
+      }
+    });
+
+    (async () => {
+      if (window.simpleDeckDesktop?.getConfig) {
+        const cfg = await window.simpleDeckDesktop.getConfig();
+        if (cfg?.counterId) COUNTER_ID = cfg.counterId;
+      }
+      await refresh();
+    })();
+  </script>
+</body>
+</html>

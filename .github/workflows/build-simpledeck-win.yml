@@ -1,0 +1,48 @@
+name: Build SimpleDeck Windows EXE
+
+on:
+  push:
+    branches:
+      - main
+      - feat/simpledeck-phase-4-5
+    paths:
+      - 'windows-desktop/**'
+      - 'wholesale-app/src/domain/**'
+      - '.github/workflows/build-simpledeck-win.yml'
+  workflow_dispatch:
+
+jobs:
+  build-windows-exe:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: windows-desktop
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Run SimpleDeck Desktop tests
+        run: npm test
+
+      - name: Install Electron & electron-builder
+        run: npm install
+
+      - name: Build Windows Installer & Portable EXE
+        run: npm run dist:win
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+
+      - name: Upload Windows EXE Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: SimpleDeck-Windows-EXE
+          path: |
+            windows-desktop/dist/*.exe
+          if-no-files-found: error
+          retention-days: 30

@@ -1,14 +1,15 @@
 {
   "name": "simpledeck-desktop",
   "version": "0.1.0",
-  "description": "SimpleDeck Windows Desktop Shell for multi-counter wholesale LAN billing.",
+  "description": "SimpleDeck — Standalone Windows wholesale CRM & multi-counter LAN billing desktop app.",
   "main": "src/main.js",
   "license": "UNLICENSED",
   "private": true,
   "scripts": {
     "start": "electron .",
-    "test:config": "node --test src/config-store.test.js",
-    "dist:win": "electron-builder --win nsis"
+    "start:server": "node src/server.js",
+    "test": "node --test src/config-store.test.js src/server.test.js",
+    "dist:win": "electron-builder --win nsis portable"
   },
   "devDependencies": {
     "electron": "^35.0.0",
@@ -22,6 +23,7 @@
     },
     "files": [
       "src/**/*",
+      "!src/**/*.test.js",
       "package.json"
     ],
     "win": {
@@ -29,8 +31,13 @@
         {
           "target": "nsis",
           "arch": ["x64"]
+        },
+        {
+          "target": "portable",
+          "arch": ["x64"]
         }
-      ]
+      ],
+      "artifactName": "${productName}-${target}-${version}.${ext}"
     },
     "nsis": {
       "oneClick": false,
@@ -38,6 +45,9 @@
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true
+    },
+    "portable": {
+      "artifactName": "SimpleDeck-Portable-${version}.exe"
     }
   }
 }

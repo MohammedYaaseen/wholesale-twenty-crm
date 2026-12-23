@@ -23,7 +23,8 @@
     "typecheck": "tsc --noEmit -p tsconfig.spec.json",
     "test": "vitest run",
     "test:unit": "vitest run --config vitest.unit.config.ts",
-    "test:watch": "vitest --config vitest.unit.config.ts"
+    "test:watch": "vitest --config vitest.unit.config.ts",
+    "bundle:desktop": "esbuild src/domain/index.ts --bundle --platform=node --target=node20 --format=cjs --outfile=../windows-desktop/src/engines.cjs"
   },
   "dependencies": {
     "@sniptt/guards": "^0.2.0",

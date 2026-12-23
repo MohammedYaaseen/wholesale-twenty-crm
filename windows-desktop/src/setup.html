@@ -16,17 +16,17 @@
   </head>
   <body>
     <form class="card" id="setup-form">
-      <h1>SimpleDeck Counter Setup</h1>
-      <p>Connect this Windows PC to your shop's Main Server PC over LAN.</p>
+      <h1>SimpleDeck Setup</h1>
+      <p>No Docker needed. Run this PC as the <strong>Main Server PC</strong> or connect a <strong>Counter PC</strong> over LAN.</p>
 
       <label for="role">PC Role</label>
       <select id="role">
-        <option value="counter">Counter PC (connects over LAN)</option>
-        <option value="server">Main Server PC (runs local database)</option>
+        <option value="server" selected>Main Server PC (built-in database + LAN server)</option>
+        <option value="counter">Counter PC (connect to Main Server PC over LAN)</option>
       </select>
 
       <label for="serverUrl">Main Server LAN URL</label>
-      <input id="serverUrl" placeholder="http://192.168.1.50:3000" value="http://127.0.0.1:3000" />
+      <input id="serverUrl" placeholder="http://192.168.1.50:3000" value="http://127.0.0.1:3000" disabled />
 
       <label for="counterId">Counter ID</label>
       <input id="counterId" placeholder="C1" value="C1" />
@@ -37,7 +37,7 @@
       <label for="a4PrinterName">Default A4 Invoice Printer (optional)</label>
       <input id="a4PrinterName" placeholder="e.g. HP LaserJet Pro" />
 
-      <button type="submit">Save &amp; Connect</button>
+      <button type="submit">Save &amp; Launch SimpleDeck</button>
       <div class="error" id="error"></div>
     </form>
 
