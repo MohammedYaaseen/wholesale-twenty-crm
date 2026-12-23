@@ -1,0 +1,57 @@
+import { defineObject, FieldType } from 'twenty-sdk/define';
+
+import {
+  BATCH_STATUS_ACTIVE,
+  BATCH_STATUS_DEPLETED,
+  BATCH_STATUS_EXPIRED,
+  BATCH_STATUS_LOW,
+  F_SB_EXPIRY_DATE,
+  F_SB_LANDING_COST,
+  F_SB_MFG_DATE,
+  F_SB_NUMBER,
+  F_SB_PURCHASE_RATE,
+  F_SB_QTY_AVAILABLE,
+  F_SB_QTY_RESERVED,
+  F_SB_RACK,
+  F_SB_STATUS,
+  OBJ_STOCK_BATCH,
+  OPT_03,
+  OPT_04,
+  OPT_05,
+  OPT_06,
+} from 'src/constants/universal-identifiers';
+
+export default defineObject({
+  universalIdentifier: OBJ_STOCK_BATCH,
+  nameSingular: 'stockBatch',
+  namePlural: 'stockBatches',
+  labelSingular: 'Stock Batch',
+  labelPlural: 'Stock Batches',
+  description: 'Batch-level inventory with expiry date, purchase cost, rack, and available qty.',
+  icon: 'IconStack2',
+  labelIdentifierFieldMetadataUniversalIdentifier: F_SB_NUMBER,
+  fields: [
+    { universalIdentifier: F_SB_NUMBER, type: FieldType.TEXT, name: 'batchNumber', label: 'Batch Number', icon: 'IconHash' },
+    { universalIdentifier: F_SB_MFG_DATE, type: FieldType.DATE, name: 'mfgDate', label: 'Mfg Date', icon: 'IconCalendar' },
+    { universalIdentifier: F_SB_EXPIRY_DATE, type: FieldType.DATE, name: 'expiryDate', label: 'Expiry Date', icon: 'IconCalendarDue' },
+    { universalIdentifier: F_SB_PURCHASE_RATE, type: FieldType.NUMBER, name: 'purchaseRate', label: 'Purchase Rate', icon: 'IconCurrencyRupee', defaultValue: 0 },
+    { universalIdentifier: F_SB_LANDING_COST, type: FieldType.NUMBER, name: 'landingCost', label: 'Landing Cost', icon: 'IconCurrencyRupee', defaultValue: 0 },
+    { universalIdentifier: F_SB_QTY_AVAILABLE, type: FieldType.NUMBER, name: 'qtyAvailable', label: 'Qty Available', icon: 'IconNumbers', defaultValue: 0 },
+    { universalIdentifier: F_SB_QTY_RESERVED, type: FieldType.NUMBER, name: 'qtyReserved', label: 'Qty Reserved', icon: 'IconLock', defaultValue: 0 },
+    { universalIdentifier: F_SB_RACK, type: FieldType.TEXT, name: 'rackLocation', label: 'Rack / Bin', icon: 'IconMapPin' },
+    {
+      universalIdentifier: F_SB_STATUS,
+      type: FieldType.SELECT,
+      name: 'status',
+      label: 'Status',
+      icon: 'IconProgress',
+      defaultValue: `'${BATCH_STATUS_ACTIVE}'`,
+      options: [
+        { id: OPT_03, value: BATCH_STATUS_ACTIVE, label: 'Active', color: 'green', position: 0 },
+        { id: OPT_04, value: BATCH_STATUS_LOW, label: 'Low Stock', color: 'amber', position: 1 },
+        { id: OPT_05, value: BATCH_STATUS_EXPIRED, label: 'Expired', color: 'red', position: 2 },
+        { id: OPT_06, value: BATCH_STATUS_DEPLETED, label: 'Depleted', color: 'gray', position: 3 },
+      ],
+    },
+  ],
+});

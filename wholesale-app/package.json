@@ -1,0 +1,44 @@
+{
+  "name": "@simpledeck/wholesale-crm",
+  "version": "0.1.0",
+  "description": "SimpleDeck — Windows multi-counter LAN wholesale CRM built on Twenty SDK (GST billing, bulk/tier pricing, batch inventory, retailer credit ledgers, invoice PDFs, WhatsApp, barcode scanning, purchase orders).",
+  "license": "UNLICENSED",
+  "private": true,
+  "engines": {
+    "node": ">=22.0.0",
+    "twenty": ">=2.74.0"
+  },
+  "keywords": [
+    "twenty-app",
+    "simpledeck",
+    "wholesale-crm",
+    "gst-billing"
+  ],
+  "frontComponentSharedDependencies": [
+    "react",
+    "react-dom/client"
+  ],
+  "scripts": {
+    "twenty": "twenty",
+    "typecheck": "tsc --noEmit -p tsconfig.spec.json",
+    "test": "vitest run",
+    "test:unit": "vitest run --config vitest.unit.config.ts",
+    "test:watch": "vitest --config vitest.unit.config.ts"
+  },
+  "dependencies": {
+    "@sniptt/guards": "^0.2.0",
+    "pdf-lib": "^1.17.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "twenty-client-sdk": "2.74.0",
+    "twenty-sdk": "2.74.0",
+    "twenty-ui": "2.74.0",
+    "typescript": "^5.9.3",
+    "vite-tsconfig-paths": "^4.2.1",
+    "vitest": "^4.1.12"
+  }
+}
