@@ -1878,7 +1878,7 @@
         "outputCostPerMillionTokens": 20,
         "cachedInputCostPerMillionTokens": 0.2,
         "contextWindowTokens": 1048576,
-        "maxOutputTokens": 32768,
+        "maxOutputTokens": 65536,
         "modalities": ["image", "video", "audio", "pdf"],
         "supportsReasoning": true,
         "benchmark": {
@@ -1896,7 +1896,7 @@
         "outputCostPerMillionTokens": 20,
         "cachedInputCostPerMillionTokens": 0.2,
         "contextWindowTokens": 1048576,
-        "maxOutputTokens": 32768,
+        "maxOutputTokens": 65536,
         "modalities": ["image", "video", "audio", "pdf"],
         "supportsReasoning": true,
         "benchmark": {
